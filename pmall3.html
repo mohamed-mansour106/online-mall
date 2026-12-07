@@ -53,6 +53,7 @@ body.lob main{max-width:none;padding:0}body.lob footer{display:none}
 .rl .it canvas,.rl .it img.g{position:absolute;top:62px;left:50%;filter:drop-shadow(0 8px 6px #0003)}
 .rl .pt{position:absolute;top:50px;left:50%;margin-left:24px;background:#fff;border:1px solid #cfd2d6;border-radius:4px;font-size:11px;padding:2px 6px;box-shadow:0 1px 3px #0002;direction:ltr}
 .rinfo{text-align:center;padding:10px 6px 4px}.rinfo .pn{font-size:16px}.rinfo .opts{justify-content:center}.rinfo .acts{max-width:340px;margin:6px auto}
+.bnd{margin:8px 0 14px}.bnd h3{margin:4px 0 8px;font-size:16px}.bs{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.bc{flex:0 0 260px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}.bc .th{display:flex;gap:6px;align-items:center;justify-content:center}.bc .th img,.bc .th .ph{width:70px;height:84px;object-fit:cover;border-radius:8px;background:#f1eee8;display:flex;align-items:center;justify-content:center}.bc .th i{font-style:normal;color:#888;font-size:18px}.bc .bn{font-weight:700;margin:6px 0 2px}.bc .bp{color:#0f6b5c;font-weight:700}.bc .bp s{color:#999;font-weight:400}.bc select{width:100%;margin:3px 0;padding:5px;border-radius:8px;border:1px solid var(--line)}.bc .sv{display:inline-block;background:#e53935;color:#fff;border-radius:10px;padding:1px 8px;font-size:12px}
 .pi.dm{object-fit:contain;background:#f4f1ea}.cr{font-size:10px;color:#888;line-height:1.3;margin:2px 0}.cr a{color:inherit}@media(max-width:420px){#cards{padding-bottom:80px}.opts{flex-direction:column}.pc{padding:6px}.pn{font-size:13px}.b1,.b2{font-size:11px;padding:7px 2px}.opts select{font-size:11px}}
 .pn{margin:6px 0 2px;font-weight:600}.pp{color:var(--acc);font-weight:700}.pp s{color:#999;font-weight:400;font-size:12px}
 .heart,.shr{position:absolute;top:12px;background:#fffc;border:0;border-radius:50%;width:32px;height:32px;font-size:16px;color:#d81b60;cursor:pointer;padding:0}.heart{inset-inline-end:12px}.shr{inset-inline-start:12px}
@@ -96,7 +97,7 @@ function route(){if(!ready)return;const h=location.hash.slice(1)||'/';const p=h.
  leave3d();if(h==='/'||p[1]==='list')home();else if(p[1]==='store')store(p[2],p[3]?decodeURIComponent(p[3]):'');else if(p[1]==='walk')walk(p[2]);else if(p[1]==='login')login();else if(p[1]==='my')my();else if(p[1]==='products')products(p[2]);else if(p[1]==='admin')admin();else home()}
 const MAL='https://mohamed-mansour106.github.io/MNS10.github.io./branchsites/compcloud-services/mb8f3a91c7/';
 const BUILTIN=[
- {id:'demo',name:'متجر تجريبي (عينة)',desc:'عينة توضيحية، منتجات وأرقام وهمية',whatsapp:'971500000000',sheetId:'1_knCOgIJYnGm_nAIeTHbubQdU5X20eGvAOHlFdw3Wwk',color:'#0f6b5c'},
+ {id:'demo',bundles:[{id:'look1',name:'لوك كاجوال',keys:['d0','d2'],price:290}],name:'متجر تجريبي (عينة)',desc:'عينة توضيحية، منتجات وأرقام وهمية',whatsapp:'971500000000',sheetId:'1_knCOgIJYnGm_nAIeTHbubQdU5X20eGvAOHlFdw3Wwk',color:'#0f6b5c'},
  {id:'malabis',name:'ملابس | Malabis',desc:'خاص: يظهر للإدارة فقط',whatsapp:'',source:'malabis',private:true,color:'#d81b60'}];
 const visible=b=>!b.private||isAdmin();
 const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.appendChild(s)});
@@ -302,7 +303,7 @@ function shopView(id,s,secs,fk){const wa=String(s.whatsapp||'').replace(/\D/g,''
  ${s.private?'<div class="prv">معاينة خاصة للإدارة فقط. المتجر غير ظاهر للجمهور.</div>':''}${id==='demo'?'<div class="prv" style="background:#3a2230">عينة توضيحية: منتجات وأرقام وهمية</div>':''}
  <div class="bar2"><input id="q" type="search" placeholder="ابحث عن منتج..." autocomplete="off"><div class="flt"><select id="so"><option value="0">الترتيب الافتراضي</option><option value="1">الأرخص أولا</option><option value="2">الأغلى أولا</option></select><label><input type="checkbox" id="sl"> تخفيضات فقط</label><button class="btn sec" id="vw" style="margin:0">عرض شماعة</button></div>
  <nav id="tabs">${secs.map(x=>`<button data-t="${x.id}">${esc(x.name)}</button>`).join('')}</nav></div>
- <div id="cards"></div><button id="fab"></button><div class="ov" id="ov"><div id="dr"></div></div><div class="ov" id="lbx"><div id="lbi"></div></div></div>`;
+ <div id="bnd" class="bnd"></div><div id="cards"></div><button id="fab"></button><div class="ov" id="ov"><div id="dr"></div></div><div class="ov" id="lbx"><div id="lbi"></div></div></div>`;
   let view=localStorage.mm_view||'grid';
  const HG='<svg width="80" height="50" viewBox="0 0 90 56"><path d="M45 2c0-6 9-6 9 1 0 5-9 6-9 12" fill="none" stroke="#8d9096" stroke-width="2.4"/><path d="M45 15L5 46q-2 4 3 4h74q5 0 3-4z" fill="none" stroke="#a9794a" stroke-width="5" stroke-linejoin="round"/></svg>';
  const cutImg=im=>{const w=300,h=Math.round(im.height*w/im.width),cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h),a=d.data;
@@ -319,8 +320,14 @@ function shopView(id,s,secs,fk){const wa=String(s.whatsapp||'').replace(/\D/g,''
   list.forEach((p,i)=>{const d=document.createElement('div');d.className='it';d.innerHTML=HG+`<span class="pt">${p.old?'-'+Math.round(100-p.pr*100/p.old)+'%':p.pr}</span>`;row.appendChild(d);d.onclick=()=>sel(i,true);
    const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{let c=null;try{c=cutImg(im)}catch(e){}const W=Math.min(150,200*(c?c.width/c.height:im.width/im.height));if(c){c.style.width=W+'px';c.style.marginLeft=(-W/2)+'px';d.appendChild(c)}else{im.className='g';im.style.width=W+'px';im.style.marginLeft=(-W/2)+'px';d.appendChild(im)}};im.src=p.img||''});
   let tm;row.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const m=row.getBoundingClientRect(),cx=m.left+m.width/2;let b=0,bd=1e9;[...row.children].forEach((e,k)=>{const r=e.getBoundingClientRect(),dd=Math.abs(r.left+r.width/2-cx);if(dd<bd){bd=dd;b=k}});sel(b,false)},80)});sel(0,false)};
+ const isB=c=>String(c.k).startsWith('b:'),bOf=c=>(s.bundles||[]).find(b=>'b:'+b.id===c.k);
+ const bnds=(s.bundles||[]).map(b=>({...b,its:(b.keys||[]).map(byK).filter(p=>p&&p.st!=='out')})).filter(b=>b.its.length>=2&&b.its.length===(b.keys||[]).length);
+ const unit=c=>isB(c)?bOf(c).price:byK(c.k).pr;
+ cart=cart.filter(c=>isB(c)?bOf(c):byK(c.k));
+ const paintB=()=>{const el=$('#bnd');if(!bnds.length||q||sale){el.innerHTML='';return}
+  el.innerHTML='<h3>أكمل اللوك</h3><div class="bs">'+bnds.map(b=>{const sum=b.its.reduce((a,p)=>a+p.pr,0);return `<div class="bc" data-bid="${esc(b.id)}"><div class="th">${b.its.map((p,i)=>(i?'<i>+</i>':'')+(p.img?`<img src="${esc(p.img)}" alt="">`:'<div class="ph">🛍️</div>')).join('')}</div><div class="bn">${esc(b.name)}</div><div class="bp"><s>${sum}</s> ${b.price} <span class="sv">وفّر ${sum-b.price}</span></div>${b.its.map(p=>p.sz.length?`<select data-bk="${esc(p.k)}">${p.sz.map(z=>`<option>${esc(z)}</option>`).join('')}</select>`:'').join('')}<button class="b2" style="margin-top:4px;width:100%" data-bb="${esc(b.id)}">أضف الحزمة للسلة</button></div>`}).join('')+'</div>'};
  const cnt=()=>{$('#fab').innerHTML=`السلة <b>${cart.reduce((a,c)=>a+c.n,0)}</b>`};
- const paint=()=>{const v=norm(q);const searching=!!v||sale;
+ const paint=()=>{paintB();const v=norm(q);const searching=!!v||sale;
  $('#tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===cur&&!searching));
  let list=all.filter(p=>(searching||p.sec===cur)&&(!v||norm(p.name).includes(v))&&(!sale||p.old));
  if(sort!=='0')list.sort((a,b)=>sort==='1'?a.pr-b.pr:b.pr-a.pr);
@@ -330,12 +337,13 @@ function shopView(id,s,secs,fk){const wa=String(s.whatsapp||'').replace(/\D/g,''
  <div class="opts">${p.sz.length?`<select class="sz">${opts(p.sz)}</select>`:''}${p.co.length?`<select class="co">${opts(p.co)}</select>`:''}</div>
  <div class="acts">${wa?`<button class="b1" data-o="${esc(p.k)}">اطلب بواتساب</button>`:''}<button class="b2" data-c="${esc(p.k)}">للسلة</button></div></div>`}).join('')}</div>`:'<p class="mut" style="text-align:center;padding:30px">لا توجد نتائج</p>'};
  const pick=(k,root)=>{const p=byK(k),z=root.querySelector('.sz'),c=root.querySelector('.co');return {k,s:z?p.sz[+z.value]:'',c:c?p.co[+c.value]:'',n:1}};
- const line=c=>{const p=byK(c.k);return `- ${p.name}${c.s||c.c?` (${[c.s,c.c].filter(Boolean).join('، ')})`:''} × ${c.n} = ${p.pr*c.n}`};
+ const line=c=>{if(isB(c)){const b=bOf(c);return `- حزمة ${b.name}: ${c.s} × ${c.n} = ${b.price*c.n}`}const p=byK(c.k);return `- ${p.name}${c.s||c.c?` (${[c.s,c.c].filter(Boolean).join('، ')})`:''} × ${c.n} = ${p.pr*c.n}`};
  const waL=lines=>`https://wa.me/${wa}?text=${encodeURIComponent(`مرحبا، عايز أطلب من ${s.name}:\n`+lines.join('\n'))}`;
  const add=it=>{const f=cart.find(c=>c.k===it.k&&c.s===it.s&&c.c===it.c);f?f.n++:cart.push(it);save();cnt()};
- const drawer=()=>{const tot=cart.reduce((a,c)=>a+byK(c.k).pr*c.n,0);$('#dr').innerHTML=`<button class="x" id="dx">×</button><h3>السلة</h3>`+(cart.length?cart.map((c,i)=>`<div class="row"><span>${esc(line(c).slice(2))}</span><button data-m="${i}">-</button> ${c.n} <button data-p="${i}">+</button></div>`).join('')+`<p><b>الإجمالي: ${tot}</b></p>`+(wa?`<a class="btn" style="background:#25d366;display:block;text-align:center" target="_blank" rel="noopener" href="${waL(cart.map(line))}">أرسل الطلب كله على واتساب</a>`:'<p class="mut">لا يوجد رقم واتساب لهذا المتجر.</p>'):'<p class="mut">السلة فاضية</p>');$('#ov').classList.add('on')};
+ const drawer=()=>{const tot=cart.reduce((a,c)=>a+unit(c)*c.n,0);$('#dr').innerHTML=`<button class="x" id="dx">×</button><h3>السلة</h3>`+(cart.length?cart.map((c,i)=>`<div class="row"><span>${esc(line(c).slice(2))}</span><button data-m="${i}">-</button> ${c.n} <button data-p="${i}">+</button></div>`).join('')+`<p><b>الإجمالي: ${tot}</b></p>`+(wa?`<a class="btn" style="background:#25d366;display:block;text-align:center" target="_blank" rel="noopener" href="${waL(cart.map(line))}">أرسل الطلب كله على واتساب</a>`:'<p class="mut">لا يوجد رقم واتساب لهذا المتجر.</p>'):'<p class="mut">السلة فاضية</p>');$('#ov').classList.add('on')};
  A.querySelector('.sh').addEventListener('click',e=>{const g=a=>e.target.closest('['+a+']');let x;
   if(x=g('data-t')){q='';$('#q').value='';sale=false;$('#sl').checked=false;cur=x.dataset.t;paint()}
+  else if(x=g('data-bb')){const b=bnds.find(z=>z.id===x.dataset.bb),box=x.closest('.bc');const parts=b.its.map(p=>{const sel=box.querySelector('select[data-bk="'+CSS.escape(p.k)+'"]');return p.name+(sel?' ('+sel.value+')':'')}).join(' + ');add({k:'b:'+b.id,s:parts,c:'',n:1});x.textContent='✓ أضيفت';setTimeout(()=>x.textContent='أضف الحزمة للسلة',1100)}
   else if(x=g('data-o')){open(waL([line(pick(x.dataset.o,x.closest('.pc')))]),'_blank')}
   else if(x=g('data-c')){add(pick(x.dataset.c,x.closest('.pc')));x.textContent='✓';setTimeout(()=>x.textContent='للسلة',900)}
   else if(x=g('data-h')){const k=x.dataset.h;wish=wish.includes(k)?wish.filter(z=>z!==k):[...wish,k];save();x.textContent=wish.includes(k)?'♥':'♡'}
@@ -402,7 +410,15 @@ async function products(id){if(!user){location.hash='#/login';return}
   catch(er){$('#m').innerHTML=`<div class="msg err">تعذر الحفظ: ${esc(er.code||er.message)}</div>`}};
  A.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{edit=ps.find(d=>d.id===b.dataset.e);paint();scrollTo(0,0)});
  A.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(confirm('حذف المنتج؟')){try{await deleteDoc(doc(db,'stores',id,'products',b.dataset.d));paint()}catch(er){$('#m').innerHTML=`<div class="msg err">${esc(er.code||er.message)}</div>`}}});
- const cn=$('#cn');if(cn)cn.onclick=()=>{edit=null;paint()}};
+ const cn=$('#cn');if(cn)cn.onclick=()=>{edit=null;paint()}
+ const sd2=(await getDoc(doc(db,'stores',id))).data(),bl=sd2.bundles||[],pl=ps.map(d=>({k:d.id,...d.data()})).filter(p=>p.status==='in');
+ const bh=document.createElement('div');bh.innerHTML=`<h3>حزم "أكمل اللوك"</h3><p class="mut">اختار قطعتين أو أكثر، وحط سعر الحزمة أقل من مجموع الأسعار. الحزمة تظهر فوق منتجات المتجر.</p>${bl.map(b=>`<div class="card" style="margin:8px 0"><b>${esc(b.name)}</b> | ${esc(b.price)} <button class="btn red" data-bd="${esc(b.id)}">حذف</button></div>`).join('')}<div class="card box"><div id="bm"></div><label>اسم الحزمة</label><input id="bn"><label>سعر الحزمة</label><input id="bp" type="number" inputmode="decimal"><label>القطع</label>${pl.map(p=>`<label style="display:block"><input type="checkbox" class="bk" value="${esc(p.k)}"> ${esc(p.name)} (${esc(p.price)})</label>`).join('')||'<p class="mut">أضف منتجات أولا</p>'}<button class="btn" id="bsv">إضافة الحزمة</button></div>`;A.appendChild(bh);
+ const saveB=async nb=>{try{await updateDoc(doc(db,'stores',id),{bundles:nb});paint()}catch(er){$('#bm').innerHTML=`<div class="msg err">${esc(er.code||er.message)}</div>`}};
+ $('#bsv').onclick=()=>{const keys=[...A.querySelectorAll('.bk:checked')].map(x=>x.value),price=Number($('#bp').value),name=$('#bn').value.trim().slice(0,50),sum=pl.filter(p=>keys.includes(p.k)).reduce((a,p)=>a+Number(p.price),0);
+  if(!name||keys.length<2||keys.length>6||!(price>0)||price>=sum){$('#bm').innerHTML='<div class="msg err">اكتب الاسم، واختار 2 إلى 6 قطع، وسعر أقل من المجموع ('+sum+')</div>';return}
+  if(bl.length>=10){$('#bm').innerHTML='<div class="msg err">الحد الأقصى 10 حزم</div>';return}
+  saveB([...bl,{id:Date.now().toString(36),name,keys,price}])};
+ A.querySelectorAll('[data-bd]').forEach(b=>b.onclick=()=>saveB(bl.filter(z=>z.id!==b.dataset.bd)));};
  paint()}
 async function admin(){if(!isAdmin()){A.innerHTML='<div class="msg err">للإدارة فقط</div>';return}
  const s=await getDocs(collection(db,'stores'));
