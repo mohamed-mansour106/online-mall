@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MallMe | مولي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f6b5c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#f6f4ef;--ink:#1d1d1f;--mut:#6b6b70;--acc:#0f6b5c;--card:#fff;--line:#e4e0d6;--warn:#b3261e}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
@@ -43,9 +48,13 @@ const isAdmin=()=>user&&user.email===ADMIN_EMAIL&&user.emailVerified;
 const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
 const sheetIdOf=s=>{const m=String(s).match(/\/d\/([\w-]+)/);return m?m[1]:String(s).trim()};
 onAuthStateChanged(auth,u=>{user=u;ready=true;nav();route()});
-function nav(){$('#nav').innerHTML=user?`<a href="#/my">متجري</a> ${isAdmin()?'<a href="#/admin">الإدارة</a>':''} <button id="lo">خروج</button>`:`<a href="#/login">دخول / تسجيل</a>`;
+function nav(){const ib=dp?'<button id="ins">ثبّت التطبيق</button> ':'';$('#nav').innerHTML=ib+(user?`<a href="#/my">متجري</a> ${isAdmin()?'<a href="#/admin">الإدارة</a>':''} <button id="lo">خروج</button>`:`<a href="#/login">دخول / تسجيل</a>`);
+ const bi=$('#ins');if(bi)bi.onclick=async()=>{dp.prompt();await dp.userChoice;dp=null;nav()};
  const b=$('#lo');if(b)b.onclick=()=>signOut(auth).then(()=>location.hash='#/')}
 window.addEventListener('hashchange',route);
+let dp=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;nav()});
+window.addEventListener('appinstalled',()=>{dp=null;nav()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 function route(){if(!ready)return;const h=location.hash.slice(1)||'/';const p=h.split('/');
  if(h==='/')home();else if(p[1]==='store')store(p[2]);else if(p[1]==='login')login();else if(p[1]==='my')my();else if(p[1]==='admin')admin();else home()}
 async function home(){A.innerHTML='<h2>المتاجر</h2><div class="grid" id="g">...</div>';
