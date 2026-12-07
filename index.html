@@ -119,19 +119,20 @@ async function lobby(shops){document.body.classList.add('lob');
  const mat=c=>new T.MeshLambertMaterial({color:c});
  const fl=document.createElement('canvas');fl.width=fl.height=128;const fx=fl.getContext('2d');fx.fillStyle='#e9dfcd';fx.fillRect(0,0,128,128);fx.fillStyle='#d8cbb2';fx.fillRect(0,0,64,64);fx.fillRect(64,64,64,64);
  const ft=new T.CanvasTexture(fl);ft.wrapS=ft.wrapT=T.RepeatWrapping;ft.repeat.set(6,len/2);
- const floor=new T.Mesh(new T.PlaneGeometry(8,len+10),new T.MeshLambertMaterial({map:ft}));floor.rotation.x=-Math.PI/2;floor.position.set(0,0,-len/2+2);S.add(floor);
- const ceil=new T.Mesh(new T.PlaneGeometry(8,len+10),mat(0xfffaf0));ceil.rotation.x=Math.PI/2;ceil.position.set(0,4.2,-len/2+2);S.add(ceil);
- [-4,4].forEach(x=>{const w=new T.Mesh(new T.BoxGeometry(.3,4.2,len+10),mat(0xe4d8c2));w.position.set(x,2.1,-len/2+2);S.add(w)});
- const end=new T.Mesh(new T.BoxGeometry(8,4.2,.3),mat(0x0f6b5c));end.position.set(0,2.1,-len-3);S.add(end);
+ const floor=new T.Mesh(new T.PlaneGeometry(6,len+10),new T.MeshLambertMaterial({map:ft}));floor.rotation.x=-Math.PI/2;floor.position.set(0,0,-len/2+2);S.add(floor);
+ const ceil=new T.Mesh(new T.PlaneGeometry(6,len+10),mat(0xfffaf0));ceil.rotation.x=Math.PI/2;ceil.position.set(0,4.2,-len/2+2);S.add(ceil);
+ [-3,3].forEach(x=>{const w=new T.Mesh(new T.BoxGeometry(.3,4.2,len+10),mat(0xe4d8c2));w.position.set(x,2.1,-len/2+2);S.add(w)});
+ const end=new T.Mesh(new T.BoxGeometry(6,4.2,.3),mat(0x0f6b5c));end.position.set(0,2.1,-len-3);S.add(end);
+ for(let z=-3;z>-len;z-=6){const l=new T.Mesh(new T.BoxGeometry(2.4,.05,.5),new T.MeshBasicMaterial({color:0xfff6dd}));l.position.set(0,4.15,z);S.add(l)}
  const hit=[],shopPos={};
- shops.forEach((x,i)=>{const side=i%2?1:-1,z=-(Math.floor(i/2)*6.5+6),g=new T.Group();shopPos[x.id]={side,z};g.position.set(side*3.4,0,z);
+ shops.forEach((x,i)=>{const side=i%2?1:-1,z=-(Math.floor(i/2)*6.5+6),g=new T.Group();shopPos[x.id]={side,z};g.position.set(side*2.55,0,z);
   const wall=new T.Mesh(new T.BoxGeometry(.5,4.2,6.6),mat(0xf8f2e6));g.add(wall);
   const fr=new T.Mesh(new T.BoxGeometry(.3,3,5),mat(new T.Color(x.color)));fr.position.set(-side*.35,1.5,0);fr.userData.id=x.id;g.add(fr);hit.push(fr);
   const dr=new T.Mesh(new T.BoxGeometry(.1,2.3,1.6),new T.MeshLambertMaterial({color:0xcfe9f2,emissive:0x335566}));dr.position.set(-side*.55,1.15,0);dr.userData.id=x.id;g.add(dr);hit.push(dr);
   const c=document.createElement('canvas');c.width=512;c.height=160;const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,512,160);cx.fillStyle=x.color;cx.fillRect(0,0,512,10);cx.fillStyle='#222';cx.font='bold 44px Tahoma,Arial';cx.textAlign='center';cx.direction='rtl';
   let nm=x.name;if(nm.length>22)nm=nm.slice(0,21)+'…';cx.fillText(nm,256,80);cx.font='28px Tahoma,Arial';cx.fillStyle=x.private?'#b3261e':'#555';cx.fillText(x.private?'خاص (إدارة)':'ادخل',256,130);
   const sg=new T.Mesh(new T.PlaneGeometry(4.4,1.4),new T.MeshBasicMaterial({map:new T.CanvasTexture(c)}));sg.position.set(-side*.52,3.5,0);sg.rotation.y=-side*Math.PI/2;sg.userData.id=x.id;g.add(sg);hit.push(sg);
-  fr.rotation.y=0;dr.rotation.y=0;S.add(g)});
+  const aw=new T.Mesh(new T.BoxGeometry(.8,.12,4.6),mat(new T.Color(x.color).offsetHSL(0,0,.12)));aw.position.set(-side*.75,2.75,0);g.add(aw);S.add(g)});
  const COLS=['#e53935','#1565c0','#2e7d32','#f9a825','#6a1b9a'];let avc=localStorage.mm_av||COLS[1];
  const skin=new T.MeshLambertMaterial({color:0xf1c9a5}),shirt=new T.MeshLambertMaterial({color:avc}),pants=new T.MeshLambertMaterial({color:0x333a4d});
  const av=new T.Group(),mk=(g,m,x,y,z)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);av.add(o);return o};
@@ -142,22 +143,22 @@ async function lobby(shops){document.body.classList.add('lob');
  S.add(av);
  const sw=document.createElement('div');sw.id='sw';sw.innerHTML=COLS.map(c=>`<i data-c="${c}" style="background:${c}"></i>`).join('');box.appendChild(sw);
  sw.onclick=e=>{const c=e.target.dataset.c;if(c){avc=c;localStorage.mm_av=c;shirt.color.set(c);dirty=true}};
- const halfW=2.3,minZ=-(len-6);let dirty=true,alive=true,tgt=null,vx=0,vz=0,walk=0;
+ const halfW=1.3,minZ=-(len-6);let dirty=true,alive=true,tgt=null,vx=0,vz=0,walk=0;
  const ray=new T.Raycaster(),pt=new T.Vector2();let down=null;
  const el=R.domElement;el.style.touchAction='none';
  el.addEventListener('pointerdown',e=>{down={sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,mv:0};el.setPointerCapture(e.pointerId)});
  el.addEventListener('pointermove',e=>{if(!down)return;down.x=e.clientX;down.y=e.clientY;const d=Math.hypot(down.x-down.sx,down.y-down.sy);down.mv=Math.max(down.mv,d);if(down.mv>=8){tgt=null;const m=Math.min(1,d/70);vx=(down.x-down.sx)/(d||1)*m;vz=(down.y-down.sy)/(d||1)*m}});
  el.addEventListener('pointerup',e=>{if(down&&down.mv<8){const r=el.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(pt,cam);const h=ray.intersectObjects(hit)[0];if(h){const sp=shopPos[h.object.userData.id];tgt={x:sp.side*halfW,z:sp.z,id:h.object.userData.id}}}down=null;vx=vz=0});
- const rs=()=>{R.setSize(W(),H());cam.aspect=W()/H();cam.fov=W()/H()<1?70:55;cam.updateProjectionMatrix();dirty=true};addEventListener('resize',rs);rs();
- let last=performance.now(),frames=0,slow=0,done=false;
+ const rs=()=>{R.setSize(W(),H());cam.aspect=W()/H();cam.fov=W()/H()<1?84:55;cam.updateProjectionMatrix();dirty=true};addEventListener('resize',rs);rs();
+ const sm={x:0,z:0};let last=performance.now(),frames=0,slow=0,done=false;
  function loop(t){if(!alive)return;requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;
   let mx=vx,mz=vz;
   if(tgt){const dx=tgt.x-av.position.x,dz=tgt.z-av.position.z,d=Math.hypot(dx,dz);if(d<.35&&!done){done=true;location.hash='#/store/'+tgt.id;return}mx=dx/d;mz=dz/d}
-  const moving=Math.hypot(mx,mz)>.05;
-  if(moving){const sp=3.2;av.position.x=Math.max(-halfW,Math.min(halfW,av.position.x+mx*sp*dt));av.position.z=Math.max(minZ,Math.min(0,av.position.z+mz*sp*dt));const a=Math.atan2(mx,mz);let da=a-av.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));av.rotation.y+=da*Math.min(1,dt*10);walk+=dt*9;dirty=true}
+  sm.x+=(mx-sm.x)*Math.min(1,dt*8);sm.z+=(mz-sm.z)*Math.min(1,dt*8);mx=sm.x;mz=sm.z;const moving=Math.hypot(mx,mz)>.05;
+  if(moving){const sp=3.2;av.position.x=Math.max(-halfW,Math.min(halfW,av.position.x+mx*sp*dt));av.position.z=Math.max(minZ,Math.min(0,av.position.z+mz*sp*dt));const a=Math.atan2(mx,mz);let da=a-av.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));av.rotation.y+=da*Math.min(1,dt*10);walk+=dt*9;av.position.y=Math.abs(Math.sin(walk))*.05;dirty=true}
   const sg=moving?Math.sin(walk)*.7:0;lL.rotation.x=sg;lR.rotation.x=-sg;aL.rotation.x=-sg;aR.rotation.x=sg;
   if(!moving&&Math.abs(lL.rotation.x)>0)dirty=true;
-  if(dirty){cam.position.set(av.position.x*.4,3.4,av.position.z+6.5);cam.lookAt(av.position.x*.4,1.2,av.position.z-3);R.render(S,cam);dirty=false;frames++;if(dt>.045)slow++;if(frames===150&&slow>90){$('#lbl').style.display='block';$('#lbl').textContent='الجهاز بطيء؟ جرّب عرض القائمة من الزر أعلاه'}}}
+  if(dirty){cam.position.set(av.position.x*.4,3.2,av.position.z+6);cam.lookAt(av.position.x*.4,1.2,av.position.z-3);R.render(S,cam);dirty=false;frames++;if(dt>.045)slow++;if(frames===150&&slow>90){$('#lbl').style.display='block';$('#lbl').textContent='الجهاز بطيء؟ جرّب عرض القائمة من الزر أعلاه'}}}
  requestAnimationFrame(loop);$('#lbl').style.display='none';
  stop3d=()=>{alive=false;removeEventListener('resize',rs);R.dispose();R.domElement.remove()}}
 function garmentArt(i,name){const c=document.createElement('canvas');c.width=c.height=400;const x=c.getContext('2d');x.fillStyle='#f4efe6';x.fillRect(0,0,400,400);
@@ -195,8 +196,14 @@ async function walk(id){leave3d();document.body.classList.add('lob');
   const pm=new T.MeshBasicMaterial({color:0xdddddd});const ph=new T.Mesh(new T.PlaneGeometry(1.6,1.6),pm);ph.position.z=.06;ph.userData.p=p;g.add(ph);hit.push(ph);
   if(p.img){loader.load(p.img,t=>{pm.map=t;pm.color.set(0xffffff);pm.needsUpdate=true;dirty=true},undefined,()=>{})}
   const lb=new T.Mesh(new T.PlaneGeometry(1.5,.42),new T.MeshBasicMaterial({map:label(p)}));lb.position.set(0,-1.2,.06);lb.userData.p=p;g.add(lb);hit.push(lb);S.add(g)}
+ for(let z=-2;z>-depth;z-=4){const l=new T.Mesh(new T.BoxGeometry(4,.05,.5),new T.MeshBasicMaterial({color:0xfff6dd}));l.position.set(0,4.15,z);S.add(l)}
+ const rug=new T.Mesh(new T.PlaneGeometry(3,depth-2),new T.MeshLambertMaterial({color:col}));rug.rotation.x=-Math.PI/2;rug.position.set(0,.01,-(depth-2)/2+1);S.add(rug);
+ [-4.85,4.85].forEach(x=>{const b=new T.Mesh(new T.BoxGeometry(.1,.25,depth+4),mat(0x7a5c3c));b.position.set(x,.12,-depth/2+2);S.add(b)});
+ {const c=document.createElement('canvas');c.width=1024;c.height=256;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1024,256);x.fillStyle='#'+col.getHexString();x.fillRect(0,0,1024,16);x.fillStyle='#222';x.font='bold 96px Tahoma,Arial';x.textAlign='center';x.direction='rtl';let n=s.name;if(n.length>20)n=n.slice(0,19)+'…';x.fillText(n,512,160);
+  const sg=new T.Mesh(new T.PlaneGeometry(6,1.5),new T.MeshBasicMaterial({map:new T.CanvasTexture(c)}));sg.position.set(0,3.2,-depth+.2);S.add(sg);
+  const ctr=new T.Mesh(new T.BoxGeometry(3,1,.8),mat(0x7a5c3c));ctr.position.set(0,.5,-depth+1.2);S.add(ctr)}
  const shown=items.slice(0,36);let dirty=true;
- shown.forEach((p,i)=>{const side=i%2,row=Math.floor(i/2),z=-(row*2.4+3);frame(p,new T.Vector3(side?4.8:-4.8,2.0,z),side?-Math.PI/2:Math.PI/2)});
+ shown.forEach((p,i)=>{const side=i%2,row=Math.floor(i/2),z=-(row*2.4+3);{const sf=new T.Mesh(new T.BoxGeometry(.5,.07,1.9),mat(0x8a6a45));sf.position.set(side?4.6:-4.6,.5,z);S.add(sf);const gl=new T.Mesh(new T.BoxGeometry(.3,.05,1.6),new T.MeshBasicMaterial({color:0xfff2cc}));gl.position.set(side?4.6:-4.6,3.1,z);S.add(gl)}frame(p,new T.Vector3(side?4.8:-4.8,2.0,z),side?-Math.PI/2:Math.PI/2)});
  // clothes rack in the middle with hanging garments (flat photos)
  const rail=new T.Mesh(new T.BoxGeometry(.06,.06,Math.min(depth-9,10)),mat(0x777777));rail.position.set(0,2.5,-(depth-9)/2-6);S.add(rail);
  [[-1.6,-6.2],[1.6,-6.2]].forEach(([x,z])=>{const p=new T.Mesh(new T.BoxGeometry(.06,2.5,.06),mat(0x777777));p.position.set(x*0,1.25,z);});
@@ -226,7 +233,7 @@ async function walk(id){leave3d();document.body.classList.add('lob');
  [[lL,-.12,.75],[lR,.12,.75]].forEach(([g,x,y])=>{g.position.set(x,y,0);const m=new T.Mesh(new T.BoxGeometry(.16,.75,.18),pants);m.position.y=-.37;g.add(m);av.add(g)});
  [[aL,-.38,1.45],[aR,.38,1.45]].forEach(([g,x,y])=>{g.position.set(x,y,0);const m=new T.Mesh(new T.BoxGeometry(.12,.65,.14),shirt);m.position.y=-.3;g.add(m);av.add(g)});
  av.position.set(2,0,1);S.add(av);
- const halfW=4.2,minZ=-(depth-1.5);let alive=true,vx=0,vz=0,walkT=0,tgt=null;
+ const halfW=4.2,minZ=-(depth-2.2);let alive=true,vx=0,vz=0,walkT=0,tgt=null;
  const ray=new T.Raycaster(),pt=new T.Vector2();let down=null;const el=R.domElement;el.style.touchAction='none';
  const pm=$('#pm'),pbx=$('#pb');
  function openP(p){pbx.innerHTML=`<button class="x" id="px">×</button>${p.img?`<img src="${esc(p.img)}" alt="">`:''}<h3>${esc(p.name)}</h3><div class="pp">${p.old?`<s>${p.old}</s> `:''}${p.pr}</div><div class="opts">${p.sz.length?`<select id="psz">${p.sz.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('')}</select>`:''}${p.co.length?`<select id="pco">${p.co.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('')}</select>`:''}</div>
@@ -240,11 +247,11 @@ async function walk(id){leave3d();document.body.classList.add('lob');
  el.addEventListener('pointermove',e=>{if(!down)return;down.x=e.clientX;down.y=e.clientY;const d=Math.hypot(down.x-down.sx,down.y-down.sy);down.mv=Math.max(down.mv,d);if(down.mv>=8){tgt=null;const m=Math.min(1,d/70);vx=(down.x-down.sx)/(d||1)*m;vz=(down.y-down.sy)/(d||1)*m}});
  el.addEventListener('pointerup',e=>{if(down&&down.mv<8){const r=el.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(pt,cam);const h=ray.intersectObjects(hit)[0];if(h&&h.object.userData.p)openP(h.object.userData.p)}down=null;vx=vz=0});
  const rs=()=>{R.setSize(W(),H());cam.aspect=W()/H();cam.fov=W()/H()<1?72:55;cam.updateProjectionMatrix();dirty=true};addEventListener('resize',rs);
- let last=performance.now();
+ const sm={x:0,z:0};let last=performance.now();
  function loop(t){if(!alive)return;requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;let mx=vx,mz=vz;
   if(tgt){const dx=tgt.x-av.position.x,dz=tgt.z-av.position.z,d=Math.hypot(dx,dz);if(d<.3){tgt=null;mx=mz=0}else{mx=dx/d;mz=dz/d}}
-  const moving=Math.hypot(mx,mz)>.05;
-  if(moving){av.position.x=Math.max(-halfW,Math.min(halfW,av.position.x+mx*3.2*dt));av.position.z=Math.max(minZ,Math.min(1.5,av.position.z+mz*3.2*dt));const a=Math.atan2(mx,mz);let da=a-av.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));av.rotation.y+=da*Math.min(1,dt*10);walkT+=dt*9;dirty=true}
+  sm.x+=(mx-sm.x)*Math.min(1,dt*8);sm.z+=(mz-sm.z)*Math.min(1,dt*8);mx=sm.x;mz=sm.z;const moving=Math.hypot(mx,mz)>.05;
+  if(moving){av.position.x=Math.max(-halfW,Math.min(halfW,av.position.x+mx*3.2*dt));av.position.z=Math.max(minZ,Math.min(1.5,av.position.z+mz*3.2*dt));const a=Math.atan2(mx,mz);let da=a-av.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));av.rotation.y+=da*Math.min(1,dt*10);walkT+=dt*9;av.position.y=Math.abs(Math.sin(walkT))*.05;{const rx=av.position.x,rz=av.position.z;if(Math.abs(rx)<.55&&rz<-5.4&&rz>-(6+rl)-.6)av.position.x=rx<0?-.55:.55;const ddx=av.position.x,ddz=av.position.z+3.2,dd=Math.hypot(ddx,ddz);if(dd<.75){const k=(.75-dd)/(dd||1);av.position.x+=ddx*k;av.position.z+=ddz*k}}dirty=true}
   const sg=moving?Math.sin(walkT)*.7:0;lL.rotation.x=sg;lR.rotation.x=-sg;aL.rotation.x=-sg;aR.rotation.x=sg;if(!moving&&Math.abs(lL.rotation.x)>0)dirty=true;
   if(dirty){cam.position.set(av.position.x*.3,3.2,av.position.z+6);cam.lookAt(av.position.x*.3,1.3,av.position.z-3);R.render(S,cam);dirty=false}}
  requestAnimationFrame(loop);$('#lbl').style.display='none';$('#wt').textContent=s.name+' (3D)';
