@@ -160,10 +160,16 @@ async function lobby(shops){document.body.classList.add('lob');
   if(dirty){cam.position.set(av.position.x*.4,3.4,av.position.z+6.5);cam.lookAt(av.position.x*.4,1.2,av.position.z-3);R.render(S,cam);dirty=false;frames++;if(dt>.045)slow++;if(frames===150&&slow>90){$('#lbl').style.display='block';$('#lbl').textContent='الجهاز بطيء؟ جرّب عرض القائمة من الزر أعلاه'}}}
  requestAnimationFrame(loop);$('#lbl').style.display='none';
  stop3d=()=>{alive=false;removeEventListener('resize',rs);R.dispose();R.domElement.remove()}}
+function garmentArt(i,name){const c=document.createElement('canvas');c.width=c.height=400;const x=c.getContext('2d');x.fillStyle='#f4efe6';x.fillRect(0,0,400,400);
+ const cols=['#c62828','#1565c0','#2e7d32','#f9a825','#6a1b9a','#00838f'],col=cols[i%cols.length];x.fillStyle=col;x.strokeStyle='#0003';x.lineWidth=3;x.beginPath();
+ if(/فستان/.test(name)){x.moveTo(150,50);x.lineTo(250,50);x.lineTo(270,150);x.lineTo(330,360);x.lineTo(70,360);x.lineTo(130,150);x.closePath()}
+ else{x.moveTo(140,50);x.lineTo(260,50);x.lineTo(270,70);x.lineTo(350,120);x.lineTo(315,185);x.lineTo(280,165);x.lineTo(280,350);x.lineTo(120,350);x.lineTo(120,165);x.lineTo(85,185);x.lineTo(50,120);x.lineTo(130,70);x.closePath()}
+ x.fill();x.stroke();x.fillStyle='#fff3';x.beginPath();x.ellipse(200,52,35,16,0,0,Math.PI);x.fill();return c.toDataURL('image/png')}
+function applyArt(id,secs){if(id==='demo'){let i=0;secs.forEach(x=>x.items.forEach(p=>{if(!p.img)p.img=garmentArt(i,p.name);i++}))}return secs}
 async function getShop(id){let s,secs;const b=BUILTIN.find(x=>x.id===id);
  if(b){if(!visible(b))throw new Error('المتجر غير متاح');s=b;secs=b.source==='malabis'?await malabisData():normSheet(await loadSheet(b.sheetId))}
  else{const d=await getDoc(doc(db,'stores',id));if(!d.exists())throw new Error('المتجر غير موجود أو غير مفعل');s=d.data();secs=normSheet(await loadSheet(s.sheetId))}
- return {s,secs}}
+ return {s,secs:applyArt(id,secs)}}
 async function walk(id){leave3d();document.body.classList.add('lob');
  A.innerHTML=`<div id="lb"><div id="lbh"><span id="wt">جاري تحميل المتجر...</span> <span><a class="btn sec" style="margin:0;padding:6px 10px" href="#/store/${esc(id)}">قائمة المنتجات</a> <a class="btn sec" style="margin:0;padding:6px 10px" href="#/">المول</a></span></div><div id="lbl">جاري التحميل...</div><div class="ov" id="pm"><div id="pb"></div></div></div>`;
  let sh,T;try{sh=await getShop(id);T=await import('https://unpkg.com/three@0.160.0/build/three.module.js')}catch(e){A.innerHTML=`<div class="msg err">${esc(e.message)}</div><a class="btn sec" href="#/">رجوع</a>`;document.body.classList.remove('lob');return}
@@ -255,7 +261,7 @@ async function store(id){leave3d();A.innerHTML='جاري التحميل...';
  try{let s,secs;const b=BUILTIN.find(x=>x.id===id);
  if(b){if(!visible(b))throw new Error('المتجر غير متاح');s=b;secs=b.source==='malabis'?await malabisData():normSheet(await loadSheet(b.sheetId))}
  else{const d=await getDoc(doc(db,'stores',id));if(!d.exists())throw new Error('المتجر غير موجود أو غير مفعل');s=d.data();secs=normSheet(await loadSheet(s.sheetId))}
- shopView(id,s,secs)}
+ shopView(id,s,applyArt(id,secs))}
  catch(e){A.innerHTML=`<div class="msg err">${esc(e.message)}</div><a class="btn sec" href="#/">رجوع</a>`}}
 function shopView(id,s,secs){const wa=String(s.whatsapp||'').replace(/\D/g,'');const ck='mm_cart_'+id,wk='mm_wish_'+id;let cart=lsGet(ck,[]),wish=lsGet(wk,[]),cur=secs[0]&&secs[0].id,q='',sort='0',sale=false;
  const all=secs.flatMap(x=>x.items.map(p=>({...p,sec:x.id})));const byK=k=>all.find(p=>p.k===k);
