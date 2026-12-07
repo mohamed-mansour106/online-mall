@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'midomans987654321@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    match /users/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name','email','createdAt']);
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']);
+    }
+    match /stores/{sid} {
+      allow read: if resource.data.status == 'approved'
+        || (request.auth != null && (resource.data.ownerUid == request.auth.uid || isAdmin()));
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid
+        && (request.resource.data.status == 'pending' || isAdmin())
+        && request.resource.data.name is string && request.resource.data.name.size() < 80
+        && request.resource.data.sheetId is string && request.resource.data.sheetId.size() < 100;
+      allow update: if request.auth != null
+        && (isAdmin()
+          || (resource.data.ownerUid == request.auth.uid
+              && request.resource.data.ownerUid == resource.data.ownerUid
+              && request.resource.data.status == resource.data.status));
+      allow delete: if isAdmin();
+    }
+  }
+}
