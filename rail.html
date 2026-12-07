@@ -1,0 +1,61 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MallMe - معاينة: واجهة الشماعة</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#1c1c1e;min-height:100vh;background:linear-gradient(180deg,#f4eef6 0%,#eef3f6 45%,#e3f3e6 100%)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:13px}
+header b{letter-spacing:.2em;font-weight:600}header a{color:#1c1c1e;text-decoration:none;opacity:.7}
+.tag{text-align:center;font-size:11px;letter-spacing:.18em;margin-top:6px;opacity:.75}
+h1{font-weight:500;text-align:center;font-size:20px;margin:6px 0 0}
+#stage{position:relative;margin-top:26px;height:430px;overflow:hidden}
+#rail{position:absolute;top:34px;left:0;right:0;height:4px;background:linear-gradient(#b9bcc2,#8d9096);border-radius:3px;box-shadow:0 2px 3px #0002}
+#row{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;display:flex;gap:0;padding:0 calc(50% - 90px);scrollbar-width:none;direction:ltr}
+#row::-webkit-scrollbar{display:none}
+.it{flex:0 0 180px;height:100%;scroll-snap-align:center;position:relative;cursor:pointer;transition:transform .35s,opacity .35s;transform-origin:50% 34px;opacity:.75;transform:scale(.8)}
+.it.on{opacity:1;transform:scale(1.28);z-index:2}
+.it svg.h{position:absolute;top:8px;left:50%;margin-left:-45px}
+.it canvas,.it img.g{position:absolute;top:64px;left:50%;width:170px;margin-left:-85px;filter:drop-shadow(0 8px 6px #0003);transform-origin:50% 0}
+.it.sw canvas{animation:sw 4s ease-in-out infinite}
+@keyframes sw{50%{transform:rotate(1.2deg)}}
+.pt{position:absolute;top:52px;left:50%;margin-left:28px;background:#fff;border:1px solid #cfd2d6;border-radius:4px;font-size:11px;padding:2px 6px;box-shadow:0 1px 3px #0002;direction:ltr}
+#info{text-align:center;padding:6px 20px 24px}
+#info h2{margin:4px 0;font-size:18px;font-weight:600}#info .p{font-size:15px}#info .p s{opacity:.5;margin-inline-start:6px}
+#info .cap{font-size:13px;opacity:.7;margin:6px auto;max-width:300px}
+.btn{display:inline-block;margin:6px 4px;padding:11px 18px;border-radius:24px;border:1px solid #1c1c1e;background:#fff;color:#1c1c1e;text-decoration:none;font-size:14px}
+.btn.d{background:#1c1c1e;color:#fff}
+.cr{font-size:11px;opacity:.55;margin-top:10px}.cr a{color:inherit}
+#dots{display:flex;justify-content:center;gap:6px;margin-top:8px;direction:ltr}#dots i{width:7px;height:7px;border-radius:50%;background:#1c1c1e33}#dots i.on{background:#1c1c1e}
+.note{font-size:11px;opacity:.5;text-align:center;padding:0 20px 20px}
+</style></head><body>
+<header><b>MALLME</b><a href="preview.html#/walk/demo">المتجر ثلاثي الأبعاد ←</a></header>
+<div class="tag">NEW COLLECTION | معاينة</div><h1>على الشماعة</h1>
+<div id="stage"><div id="rail"></div><div id="row"></div></div>
+<div id="dots"></div>
+<div id="info"></div>
+<div class="note">معاينة فقط (غير منشورة). صور حقيقية حرة الاستخدام، تصميم MallMe الخاص.</div>
+<script>
+const P=[
+{n:"تيشيرت أبيض قطن",pr:120,old:null,tag:"",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/T-shirt2.jpg/960px-T-shirt2.jpg",c:{t:"T-shirt2.jpg, Elkagye",p:"https://commons.wikimedia.org/wiki/File:T-shirt2.jpg",l:"Public domain"},cap:"قطن ناعم. قصّة مريحة."},
+{n:"تيشيرت أسود أوفرسايز",pr:150,old:180,tag:"-17%",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Rare_By_Circle_Classic_Logo_T-Shirt.jpg/960px-Rare_By_Circle_Classic_Logo_T-Shirt.jpg",c:{t:"Rare By Circle T-Shirt, Badislavius",p:"https://commons.wikimedia.org/wiki/File:Rare_By_Circle_Classic_Logo_T-Shirt.jpg",l:"CC BY-SA 4.0"},cap:"أوفرسايز بشعار كلاسيكي."},
+{n:"سويتر صوف رمادي",pr:220,old:null,tag:"NEW",img:"https://upload.wikimedia.org/wikipedia/commons/e/ea/Jersei-coll-alt.jpg",c:{t:"Jersei-coll-alt.jpg, Joan Rocaguinard",p:"https://commons.wikimedia.org/wiki/File:Jersei-coll-alt.jpg",l:"CC BY-SA 3.0"},cap:"صوف دافئ لكل يوم."},
+{n:"كاب مطرّز سماوي",pr:340,old:null,tag:"",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Abaya%2C_1989.144.3%2802%29.jpg/960px-Abaya%2C_1989.144.3%2802%29.jpg",c:{t:"Fortuny, Abaya 1989.144.3(02)",p:"https://commons.wikimedia.org/wiki/File:Abaya,_1989.144.3(02).jpg",l:"CC0"},cap:"قطعة تطريز واحدة."}];
+const $=s=>document.querySelector(s),row=$('#row');
+const HG=`<svg class="h" width="90" height="56" viewBox="0 0 90 56"><path d="M45 2c0-6 9-6 9 1 0 5-9 6-9 12" fill="none" stroke="#8d9096" stroke-width="2.4"/><path d="M45 15L5 46q-2 4 3 4h74q5 0 3-4z" fill="none" stroke="#a9794a" stroke-width="5" stroke-linejoin="round"/></svg>`;
+function cut(im){const w=300,h=Math.round(im.height*w/im.width),cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);let d;try{d=x.getImageData(0,0,w,h)}catch(e){return null}
+const a=d.data,bg=[[0,0],[w-1,0],[0,h-1],[w-1,h-1],[w>>1,0],[0,h>>1],[w-1,h>>1]].map(([i,j])=>{const k=(j*w+i)*4;return[a[k],a[k+1],a[k+2]]});
+const near=k=>bg.some(c=>Math.abs(a[k]-c[0])+Math.abs(a[k+1]-c[1])+Math.abs(a[k+2]-c[2])<70);
+const seen=new Uint8Array(w*h),st=[];for(let i=0;i<w;i++){st.push(i,(h-1)*w+i)}for(let j=0;j<h;j++){st.push(j*w,j*w+w-1)}
+while(st.length){const p=st.pop();if(p<0||p>=w*h||seen[p])continue;if(!near(p*4))continue;seen[p]=1;const i=p%w;if(i>0)st.push(p-1);if(i<w-1)st.push(p+1);st.push(p-w,p+w)}
+for(let p=0;p<w*h;p++)if(seen[p])a[p*4+3]=0;x.putImageData(d,0,0);
+let t=h,b=0,l=w,r=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(a[(j*w+i)*4+3]){if(j<t)t=j;if(j>b)b=j;if(i<l)l=i;if(i>r)r=i}
+if(b<=t||r<=l)return cv;const o=document.createElement('canvas');o.width=r-l+1;o.height=b-t+1;o.getContext('2d').drawImage(cv,l,t,o.width,o.height,0,0,o.width,o.height);return o}
+let cur=-1;
+P.forEach((p,i)=>{const d=document.createElement('div');d.className='it';d.innerHTML=HG+(p.tag?`<span class="pt">${p.tag}</span>`:`<span class="pt">$${p.pr}</span>`);row.appendChild(d);p.el=d;
+ const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{let c=null;try{c=cut(im)}catch(e){}if(c){c.style.height=Math.min(230,170*c.height/c.width)+'px';c.style.width=Math.min(170,230*c.width/c.height)+'px';c.style.marginLeft=(-parseFloat(c.style.width)/2)+'px';d.appendChild(c)}else{im.className='g';d.appendChild(im)}};im.src=p.img;
+ d.onclick=()=>sel(i,true)});
+$('#dots').innerHTML=P.map(()=>'<i></i>').join('');
+function sel(i,sc){if(i===cur)return;cur=i;P.forEach((p,k)=>{p.el.classList.toggle('on',k===i);p.el.classList.toggle('sw',k===i)});[...$('#dots').children].forEach((e,k)=>e.classList.toggle('on',k===i));
+ if(sc)P[i].el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+ const p=P[i];$('#info').innerHTML=`<div style="font-size:11px;opacity:.5">0${i+1} / 0${P.length}</div><h2>${p.n}</h2><div class="p">$${p.pr}${p.old?`<s>$${p.old}</s>`:''}</div><div class="cap">${p.cap}</div><a class="btn d" href="preview.html#/walk/demo">جرّب على المانيكان</a><a class="btn" href="preview.html#/store/demo">تسوّق المجموعة</a><div class="cr">الصورة: <a href="${p.c.p}" target="_blank">${p.c.t}</a> (${p.c.l})</div>`}
+let tm;row.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const m=row.getBoundingClientRect(),cx=m.left+m.width/2;let b=0,bd=1e9;P.forEach((p,k)=>{const r=p.el.getBoundingClientRect(),dd=Math.abs(r.left+r.width/2-cx);if(dd<bd){bd=dd;b=k}});sel(b,false)},80)});
+sel(0,false);
+</script></body></html>
