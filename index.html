@@ -97,12 +97,12 @@ let stop3d=null;
 function leave3d(){if(stop3d){stop3d();stop3d=null}document.body.classList.remove('lob')}
 function webgl(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
 const weak=()=>(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2);
-async function home(){leave3d();const mode=localStorage.mm_mode||(webgl()&&!weak()?'3d':'list');
+async function home(){leave3d();const mode='list';/* 3D lobby hidden by owner request; code kept */
  const shops=await getShops();
  if(mode==='3d'&&webgl()&&!/list/.test(location.hash.slice(1).split('/')[1]||''))return lobby(shops);
  listView(shops)}
 function modeBtn(m){return `<button class="btn sec" id="mb">${m==='3d'?'عرض قائمة':'عرض ثلاثي الأبعاد'}</button>`}
-function listView(shops){A.innerHTML=`<h2>المتاجر</h2><p>${modeBtn('list')}</p><div class="grid">${shops.map(x=>`<a class="card" style="text-decoration:none;color:inherit" href="#/store/${x.id}"><h3>${esc(x.name)}</h3><div class="mut">${esc(x.desc)}</div>${x.private?'<span class="tag p">خاص (للإدارة)</span> ':''}<span class="btn">ادخل المتجر</span></a>`).join('')}</div>`;
+function listView(shops){A.innerHTML=`<h2>المتاجر</h2><p style="display:none">${modeBtn('list')}</p><div class="grid">${shops.map(x=>`<a class="card" style="text-decoration:none;color:inherit" href="#/store/${x.id}"><h3>${esc(x.name)}</h3><div class="mut">${esc(x.desc)}</div>${x.private?'<span class="tag p">خاص (للإدارة)</span> ':''}<span class="btn">ادخل المتجر</span></a>`).join('')}</div>`;
  $('#mb').onclick=()=>{localStorage.mm_mode='3d';location.hash='#/';route()}}
 async function lobby(shops){document.body.classList.add('lob');
  A.innerHTML=`<div id="lb"><div id="lbh">اسحب بإصبعك لتحريك شخصيتك، أو اضغط على المتجر لتمشي إليه وتدخل <button id="mb" class="btn sec" style="margin:0;padding:6px 10px">عرض قائمة</button></div><div id="lbl">جاري تحميل المول...</div><div id="chips"></div></div>`;
@@ -275,7 +275,7 @@ function shopView(id,s,secs){const wa=String(s.whatsapp||'').replace(/\D/g,'');c
  const norm=t=>String(t||'').toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
  const save=()=>{localStorage[ck]=JSON.stringify(cart);localStorage[wk]=JSON.stringify(wish)};
  const opts=a=>a.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('');
- A.innerHTML=`<div class="sh"><div class="shh" style="background:${esc(s.color||'#0f6b5c')}"><div><h2>${esc(s.name)}</h2><p>${esc(s.desc||'')}</p></div><span><a class="btn sec" href="#/walk/${esc(id)}">ادخل 3D</a> <a class="btn sec" href="#/">المول</a></span></div>
+ A.innerHTML=`<div class="sh"><div class="shh" style="background:${esc(s.color||'#0f6b5c')}"><div><h2>${esc(s.name)}</h2><p>${esc(s.desc||'')}</p></div><span><a class="btn sec" style="display:none" href="#/walk/${esc(id)}">ادخل 3D</a> <a class="btn sec" href="#/">المول</a></span></div>
  ${s.private?'<div class="prv">معاينة خاصة للإدارة فقط. المتجر غير ظاهر للجمهور.</div>':''}${id==='demo'?'<div class="prv" style="background:#3a2230">عينة توضيحية: منتجات وأرقام وهمية</div>':''}
  <div class="bar2"><input id="q" type="search" placeholder="ابحث عن منتج..." autocomplete="off"><div class="flt"><select id="so"><option value="0">الترتيب الافتراضي</option><option value="1">الأرخص أولا</option><option value="2">الأغلى أولا</option></select><label><input type="checkbox" id="sl"> تخفيضات فقط</label></div>
  <nav id="tabs">${secs.map(x=>`<button data-t="${x.id}">${esc(x.name)}</button>`).join('')}</nav></div>
