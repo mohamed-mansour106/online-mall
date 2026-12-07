@@ -98,7 +98,7 @@ let stop3d=null;
 function leave3d(){if(stop3d){stop3d();stop3d=null}document.body.classList.remove('lob')}
 function webgl(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
 const weak=()=>(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2);
-async function home(){leave3d();const mode='list';/* 3D lobby hidden by owner request; code kept */
+async function home(){leave3d();const mode=localStorage.mm_mode==='list'?'list':'3d';
  const shops=await getShops();
  if(mode==='3d'&&webgl()&&!/list/.test(location.hash.slice(1).split('/')[1]||''))return lobby(shops);
  listView(shops)}
@@ -110,7 +110,7 @@ async function allItems(shops){const key=shops.map(x=>x.id).join();if(_all&&_all
  await Promise.all(shops.map(async sh=>{try{let secs;if(sh.source==='malabis')secs=await malabisData();else if(sh.id==='demo')secs=applyArt('demo',[]);else secs=applyArt(sh.id,normSheet(await loadSheet(sh.sheetId)));
   secs.forEach(x=>x.items.forEach(p=>out.push({...p,shopId:sh.id,shopName:sh.name})))}catch(e){}}));_allKey=key;return _all=out}
 const normS=t=>String(t||'').toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
-function listView(shops){A.innerHTML=`<h2>المتاجر</h2><input id="gq" type="search" placeholder="ابحث في كل المتاجر..." autocomplete="off" style="width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:24px;font-size:15px;margin:4px 0 12px"><div id="gr"></div><p style="display:none">${modeBtn('list')}</p><div class="grid" id="gs">${shops.map(x=>`<a class="card" style="text-decoration:none;color:inherit" href="#/store/${x.id}"><h3>${esc(x.name)}</h3><div class="mut">${esc(x.desc)}</div>${x.private?'<span class="tag p">خاص (للإدارة)</span> ':''}<span class="btn">ادخل المتجر</span></a>`).join('')}</div>`;
+function listView(shops){A.innerHTML=`<h2>المتاجر</h2><input id="gq" type="search" placeholder="ابحث في كل المتاجر..." autocomplete="off" style="width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:24px;font-size:15px;margin:4px 0 12px"><div id="gr"></div><p>${modeBtn('list')}</p><div class="grid" id="gs">${shops.map(x=>`<a class="card" style="text-decoration:none;color:inherit" href="#/store/${x.id}"><h3>${esc(x.name)}</h3><div class="mut">${esc(x.desc)}</div>${x.private?'<span class="tag p">خاص (للإدارة)</span> ':''}<span class="btn">ادخل المتجر</span></a>`).join('')}</div>`;
  $('#mb').onclick=()=>{localStorage.mm_mode='3d';location.hash='#/';route()};
  let tm=0;$('#gq').oninput=e=>{clearTimeout(tm);const v=normS(e.target.value);tm=setTimeout(async()=>{if(!v){$('#gr').innerHTML='';$('#gs').style.display='';return}
   $('#gs').style.display='none';$('#gr').innerHTML='<p class="mut">جاري البحث...</p>';const all=await allItems(shops);if(normS($('#gq').value)!==v)return;
