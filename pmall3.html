@@ -86,7 +86,7 @@ const isAdmin=()=>user&&user.email===ADMIN_EMAIL&&user.emailVerified;
 const safeUrl=u=>/^(https:\/\/|data:image\/jpeg;base64,)/i.test(u||'')?u:'';
 const sheetIdOf=s=>{const m=String(s).match(/\/d\/([\w-]+)/);return m?m[1]:String(s).trim()};
 onAuthStateChanged(auth,u=>{user=u;ready=true;nav();route()});
-function nav(){const ib=dp?'<button id="ins">ثبّت التطبيق</button> ':'';$('#nav').innerHTML=ib+(user?`<a href="#/my">متجري</a> ${isAdmin()?'<a href="#/admin">الإدارة</a>':''} <button id="lo">خروج</button>`:`<a href="#/login">دخول / تسجيل</a>`);
+function nav(){const ib=dp?'<button id="ins">ثبّت التطبيق</button> ':'';$('#nav').innerHTML=ib+'<a href="#/favs">♥ مفضلتي</a> '+(user?`<a href="#/my">متجري</a> ${isAdmin()?'<a href="#/admin">الإدارة</a>':''} <button id="lo">خروج</button>`:`<a href="#/login">دخول / تسجيل</a>`);
  const bi=$('#ins');if(bi)bi.onclick=async()=>{dp.prompt();await dp.userChoice;dp=null;nav()};
  const b=$('#lo');if(b)b.onclick=()=>signOut(auth).then(()=>location.hash='#/')}
 window.addEventListener('hashchange',route);
@@ -94,7 +94,7 @@ let dp=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault()
 window.addEventListener('appinstalled',()=>{dp=null;nav()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 function route(){if(!ready)return;const h=location.hash.slice(1)||'/';const p=h.split('/');
- leave3d();if(h==='/'||p[1]==='list')home();else if(p[1]==='store')store(p[2],p[3]?decodeURIComponent(p[3]):'');else if(p[1]==='walk')walk(p[2]);else if(p[1]==='login')login();else if(p[1]==='my')my();else if(p[1]==='products')products(p[2]);else if(p[1]==='admin')admin();else home()}
+ leave3d();if(h==='/'||p[1]==='list')home();else if(p[1]==='store')store(p[2],p[3]?decodeURIComponent(p[3]):'');else if(p[1]==='walk')walk(p[2]);else if(p[1]==='login')login();else if(p[1]==='my')my();else if(p[1]==='products')products(p[2]);else if(p[1]==='favs')favs();else if(p[1]==='admin')admin();else home()}
 const MAL='https://mohamed-mansour106.github.io/MNS10.github.io./branchsites/compcloud-services/mb8f3a91c7/';
 const BUILTIN=[
  {id:'demo',bundles:[{id:'look1',name:'لوك كاجوال',keys:['d0','d2'],price:290}],name:'متجر تجريبي (عينة)',desc:'عينة توضيحية، منتجات وأرقام وهمية',whatsapp:'971500000000',sheetId:'1_knCOgIJYnGm_nAIeTHbubQdU5X20eGvAOHlFdw3Wwk',color:'#0f6b5c'},
@@ -420,6 +420,10 @@ async function products(id){if(!user){location.hash='#/login';return}
   saveB([...bl,{id:Date.now().toString(36),name,keys,price}])};
  A.querySelectorAll('[data-bd]').forEach(b=>b.onclick=()=>saveB(bl.filter(z=>z.id!==b.dataset.bd)));};
  paint()}
+
+async function favs(){A.innerHTML='جاري التحميل...';const ids=[...new Set(Object.keys(localStorage).filter(k=>/^mm_(wish|cart)_/.test(k)).map(k=>k.replace(/^mm_(wish|cart)_/,'')))];const out=[];
+ for(const id of ids){const w=lsGet('mm_wish_'+id,[]),c=lsGet('mm_cart_'+id,[]);if(!w.length&&!c.length)continue;try{const {s,secs}=await getShop(id);const its=secs.flatMap(x=>x.items);out.push({id,name:s.name,w:w.map(k=>its.find(p=>p.k===k)).filter(Boolean),cn:c.reduce((a,z)=>a+z.n,0)})}catch(e){}}
+ A.innerHTML='<h2>♥ مفضلتي وسلالي</h2><p class="mut">محفوظة على جهازك فقط. لكل متجر سلة وطلب واتساب واحد.</p>'+(out.map(o=>`<div class="card" style="margin:10px 0"><h3 style="margin:0 0 6px">${esc(o.name)}</h3>${o.cn?`<p><a class="btn" href="#/store/${esc(o.id)}">السلة (${o.cn}) وإرسال الطلب</a></p>`:''}${o.w.length?`<div style="display:flex;gap:8px;overflow-x:auto">${o.w.map(p=>`<a href="#/store/${esc(o.id)}/${encodeURIComponent(p.k)}" style="flex:0 0 110px;text-decoration:none;color:inherit;text-align:center">${p.img?`<img src="${esc(p.img)}" style="width:110px;height:130px;object-fit:cover;border-radius:10px" alt="">`:'<div style="width:110px;height:130px;background:#f1eee8;border-radius:10px"></div>'}<div style="font-size:13px">${esc(p.name)}</div><b style="font-size:13px;color:#0f6b5c">${p.pr}</b></a>`).join('')}</div>`:''}</div>`).join('')||'<p class="mut" style="padding:20px;text-align:center">لسه مفيش مفضلة. اضغط ♡ على أي منتج.</p>')+'<a class="btn sec" href="#/">المول</a>'}
 async function admin(){if(!isAdmin()){A.innerHTML='<div class="msg err">للإدارة فقط</div>';return}
  const s=await getDocs(collection(db,'stores'));
  A.innerHTML=`<h2>إدارة المول</h2>${s.docs.map(d=>{const x=d.data();return `<div class="card" style="margin:8px 0"><b>${esc(x.name)}</b> <span class="tag">${esc(x.status)}</span><div class="mut">${esc(x.desc||'')} | ${esc(x.whatsapp||'')}</div>
