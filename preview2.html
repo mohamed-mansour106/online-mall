@@ -58,7 +58,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:24px}
 </style>
 </head>
 <body>
-<div style="background:#6a1b9a;color:#fff;text-align:center;padding:6px;font-size:13px">معاينة غير منشورة: ساحة المول المفتوحة (تجربة)</div><header><h1 onclick="location.hash='#/'">🏬 MallMe | مولي</h1><span id="nav"></span></header>
+<div style="background:#6a1b9a;color:#fff;text-align:center;padding:6px;font-size:13px">معاينة غير منشورة: ساحة المول المفتوحة + تحكم الكاميرا</div><header><h1 onclick="location.hash='#/'">🏬 MallMe | مولي</h1><span id="nav"></span></header>
 <main id="app">جاري التحميل...</main>
 <footer>المرحلة الأولى: المول بيعرض المنتجات والطلب بيروح للبائع على واتساب. بدون دفع أونلاين.</footer>
 <script type="module">
@@ -105,7 +105,7 @@ function modeBtn(m){return `<button class="btn sec" id="mb">${m==='3d'?'عرض �
 function listView(shops){A.innerHTML=`<h2>المتاجر</h2><p>${modeBtn('list')}</p><div class="grid">${shops.map(x=>`<a class="card" style="text-decoration:none;color:inherit" href="#/store/${x.id}"><h3>${esc(x.name)}</h3><div class="mut">${esc(x.desc)}</div>${x.private?'<span class="tag p">خاص (للإدارة)</span> ':''}<span class="btn">ادخل المتجر</span></a>`).join('')}</div>`;
  $('#mb').onclick=()=>{localStorage.mm_mode='3d';location.hash='#/';route()}}
 async function lobby(shops){document.body.classList.add('lob');
- A.innerHTML=`<div id="lb"><div id="lbh">اسحب بإصبعك لتحريك شخصيتك، أو اضغط على المتجر لتمشي إليه وتدخل <button id="mb" class="btn sec" style="margin:0;padding:6px 10px">عرض قائمة</button></div><div id="lbl">جاري تحميل المول...</div><div id="chips"></div></div>`;
+ A.innerHTML=`<div id="lb"><div id="lbh">اسحب بإصبعك لتحريك الشخصية. الأسهم ◀ ▶ لتدوير الكاميرا. اضغط على المتجر لتدخل <button id="mb" class="btn sec" style="margin:0;padding:6px 10px">عرض قائمة</button></div><div id="lbl">جاري تحميل المول...</div><div id="chips"></div></div>`;
  $('#mb').onclick=()=>{localStorage.mm_mode='list';route()};
  $('#chips').innerHTML=shops.map(x=>`<a href="#/store/${x.id}">${esc(x.name)}</a>`).join('');
  let T;try{T=await import('https://unpkg.com/three@0.160.0/build/three.module.js')}catch(e){localStorage.mm_mode='list';return listView(shops)}
@@ -150,15 +150,15 @@ async function lobby(shops){document.body.classList.add('lob');
  el.addEventListener('pointermove',e=>{if(!down)return;down.x=e.clientX;down.y=e.clientY;const d=Math.hypot(down.x-down.sx,down.y-down.sy);down.mv=Math.max(down.mv,d);if(down.mv>=8){tgt=null;const m=Math.min(1,d/70);vx=(down.x-down.sx)/(d||1)*m;vz=(down.y-down.sy)/(d||1)*m}});
  el.addEventListener('pointerup',e=>{if(down&&down.mv<8){const r=el.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(pt,cam);const h=ray.intersectObjects(hit)[0];if(h){const sp=shopPos[h.object.userData.id];tgt={x:sp.side*halfW,z:sp.z,id:h.object.userData.id}}}down=null;vx=vz=0});
  const rs=()=>{R.setSize(W(),H());cam.aspect=W()/H();cam.fov=W()/H()<1?84:55;cam.updateProjectionMatrix();dirty=true};addEventListener('resize',rs);rs();
- const sm={x:0,z:0};let last=performance.now(),frames=0,slow=0,done=false;
+ let yaw=0,look=0;lookBtns(box,v=>look=v);const sm={x:0,z:0};let last=performance.now(),frames=0,slow=0,done=false;
  function loop(t){if(!alive)return;requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;
-  let mx=vx,mz=vz;
+  yaw+=look*dt*1.8;if(look)dirty=true;const fx=Math.sin(yaw),fz=-Math.cos(yaw);let mx=Math.cos(yaw)*vx+fx*(-vz),mz=Math.sin(yaw)*vx+fz*(-vz);
   if(tgt){const dx=tgt.x-av.position.x,dz=tgt.z-av.position.z,d=Math.hypot(dx,dz);if(d<.35&&!done){done=true;location.hash='#/store/'+tgt.id;return}mx=dx/d;mz=dz/d}
   sm.x+=(mx-sm.x)*Math.min(1,dt*8);sm.z+=(mz-sm.z)*Math.min(1,dt*8);mx=sm.x;mz=sm.z;const moving=Math.hypot(mx,mz)>.05;
   if(moving){const sp=3.2;av.position.x=Math.max(-halfW,Math.min(halfW,av.position.x+mx*sp*dt));av.position.z=Math.max(minZ,Math.min(0,av.position.z+mz*sp*dt));const a=Math.atan2(mx,mz);let da=a-av.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));av.rotation.y+=da*Math.min(1,dt*10);walk+=dt*9;av.position.y=Math.abs(Math.sin(walk))*.05;dirty=true}
   const sg=moving?Math.sin(walk)*.7:0;lL.rotation.x=sg;lR.rotation.x=-sg;aL.rotation.x=-sg;aR.rotation.x=sg;
   if(!moving&&Math.abs(lL.rotation.x)>0)dirty=true;
-  if(dirty){cam.position.set(av.position.x*.4,3.2,av.position.z+6);cam.lookAt(av.position.x*.4,1.2,av.position.z-3);R.render(S,cam);dirty=false;frames++;if(dt>.045)slow++;if(frames===150&&slow>90){$('#lbl').style.display='block';$('#lbl').textContent='الجهاز بطيء؟ جرّب عرض القائمة من الزر أعلاه'}}}
+  if(dirty){cam.position.set(av.position.x-fx*6,3.2,av.position.z-fz*6);cam.lookAt(av.position.x+fx*3,1.2,av.position.z+fz*3);R.render(S,cam);dirty=false;frames++;if(dt>.045)slow++;if(frames===150&&slow>90){$('#lbl').style.display='block';$('#lbl').textContent='الجهاز بطيء؟ جرّب عرض القائمة من الزر أعلاه'}}}
  requestAnimationFrame(loop);$('#lbl').style.display='none';
  stop3d=()=>{alive=false;removeEventListener('resize',rs);R.dispose();R.domElement.remove()}}
 function garmentArt(i,name){const c=document.createElement('canvas');c.width=c.height=400;const x=c.getContext('2d');x.fillStyle='#f4efe6';x.fillRect(0,0,400,400);
@@ -263,19 +263,22 @@ async function walk(id){leave3d();document.body.classList.add('lob');
  el.addEventListener('pointermove',e=>{if(!down)return;down.x=e.clientX;down.y=e.clientY;const d=Math.hypot(down.x-down.sx,down.y-down.sy);down.mv=Math.max(down.mv,d);if(down.mv>=8){tgt=null;const m=Math.min(1,d/70);vx=(down.x-down.sx)/(d||1)*m;vz=(down.y-down.sy)/(d||1)*m}});
  el.addEventListener('pointerup',e=>{if(down&&down.mv<8){const r=el.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(pt,cam);const h=ray.intersectObjects(hit)[0];if(h&&h.object.userData.p)openP(h.object.userData.p)}down=null;vx=vz=0});
  const rs=()=>{R.setSize(W(),H());cam.aspect=W()/H();cam.fov=W()/H()<1?72:55;cam.updateProjectionMatrix();dirty=true};addEventListener('resize',rs);
- const sm={x:0,z:0};let last=performance.now();
- function loop(t){if(!alive)return;requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;let mx=vx,mz=vz;
+ let yaw=0,look=0;lookBtns(box,v=>look=v);const sm={x:0,z:0};let last=performance.now();
+ function loop(t){if(!alive)return;requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;yaw+=look*dt*1.8;if(look)dirty=true;const fx=Math.sin(yaw),fz=-Math.cos(yaw);let mx=Math.cos(yaw)*vx+fx*(-vz),mz=Math.sin(yaw)*vx+fz*(-vz);
   if(tgt){const dx=tgt.x-av.position.x,dz=tgt.z-av.position.z,d=Math.hypot(dx,dz);if(d<.3){tgt=null;mx=mz=0}else{mx=dx/d;mz=dz/d}}
   sm.x+=(mx-sm.x)*Math.min(1,dt*8);sm.z+=(mz-sm.z)*Math.min(1,dt*8);mx=sm.x;mz=sm.z;const moving=Math.hypot(mx,mz)>.05;
   if(moving){av.position.x=Math.max(-halfW,Math.min(halfW,av.position.x+mx*3.2*dt));av.position.z=Math.max(minZ,Math.min(1.5,av.position.z+mz*3.2*dt));const a=Math.atan2(mx,mz);let da=a-av.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));av.rotation.y+=da*Math.min(1,dt*10);walkT+=dt*9;av.position.y=Math.abs(Math.sin(walkT))*.05;{const rx=av.position.x,rz=av.position.z;if(Math.abs(rx)<.55&&rz<-5.4&&rz>-(6+rl)-.6)av.position.x=rx<0?-.55:.55;const ddx=av.position.x,ddz=av.position.z+3.2,dd=Math.hypot(ddx,ddz);if(dd<.75){const k=(.75-dd)/(dd||1);av.position.x+=ddx*k;av.position.z+=ddz*k}}dirty=true}
   const sg=moving?Math.sin(walkT)*.7:0;lL.rotation.x=sg;lR.rotation.x=-sg;aL.rotation.x=-sg;aR.rotation.x=sg;if(!moving&&Math.abs(lL.rotation.x)>0)dirty=true;
-  if(dirty){cam.position.set(av.position.x*.3,3.2,av.position.z+6);cam.lookAt(av.position.x*.3,1.3,av.position.z-3);R.render(S,cam);dirty=false}}
+  if(dirty){cam.position.set(av.position.x-fx*6,3.2,av.position.z-fz*6);cam.lookAt(av.position.x+fx*3,1.3,av.position.z+fz*3);R.render(S,cam);dirty=false}}
  requestAnimationFrame(loop);$('#lbl').style.display='none';$('#wt').textContent=s.name+' (3D)';
  stop3d=()=>{alive=false;removeEventListener('resize',rs);R.dispose();R.domElement.remove()}}
+function lookBtns(box,set){[['◀',-1,'left'],['▶',1,'right']].forEach(([c,d,side])=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-label',d<0?'دوّر يسار':'دوّر يمين');b.style.cssText='position:absolute;bottom:84px;'+side+':12px;width:58px;height:58px;border-radius:50%;border:0;background:#0f6b5ccc;color:#fff;font-size:24px;z-index:6;touch-action:none;user-select:none';
+ b.addEventListener('pointerdown',e=>{e.stopPropagation();b.setPointerCapture(e.pointerId);set(d)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>set(0)));box.appendChild(b)});
+ const h=document.createElement('div');h.textContent='◀ ▶ لتدوير الكاميرا';h.style.cssText='position:absolute;bottom:60px;left:0;right:0;text-align:center;font-size:11px;color:#0009;pointer-events:none';box.appendChild(h)}
 async function plaza(shops){document.body.classList.add('lob');
- A.innerHTML=`<div id="lb"><div id="lbh"><span>اسحب لتمشي. اسحب من الحافة اليمنى لتدير الكاميرا. اضغط على مبنى لتدخله.</span> <button id="mb" class="btn sec" style="margin:0;padding:6px 10px">عرض قائمة</button></div><div id="lbl">جاري تحميل الساحة...</div><div id="entr" style="display:none;position:absolute;bottom:70px;inset-inline:0;text-align:center"><a id="entl" class="btn" style="font-size:16px"></a></div><div id="chips"></div></div>`;
+ A.innerHTML=`<div id="lb"><div id="lbh"><span>اسحب لتمشي. الأسهم ◀ ▶ أو السحب من الحافة اليمنى لتدوير الكاميرا. اضغط على مبنى لتدخله.</span> <button id="mb" class="btn sec" style="margin:0;padding:6px 10px">عرض قائمة</button></div><div id="lbl">جاري تحميل الساحة...</div><div id="entr" style="display:none;position:absolute;bottom:70px;inset-inline:0;text-align:center"><a id="entl" class="btn" style="font-size:16px"></a></div><div id="chips"></div></div>`;
  $('#mb').onclick=()=>{localStorage.mm_mode='list';route()};
- $('#chips').innerHTML=shops.map(x=>`<a href="#/store/${x.id}">${esc(x.name)}</a>`).join('');
+ $('#chips').innerHTML=shops.map(x=>`<a href="#/walk/${x.id}">${esc(x.name)}</a>`).join('');
  let T;try{T=await import('https://unpkg.com/three@0.160.0/build/three.module.js')}catch(e){localStorage.mm_mode='list';return listView(shops)}
  const box=$('#lb'),W=()=>box.clientWidth,H=()=>box.clientHeight;
  let R;try{R=new T.WebGLRenderer({antialias:false,powerPreference:'low-power'})}catch(e){return listView(shops)}
@@ -324,7 +327,7 @@ async function plaza(shops){document.body.classList.add('lob');
  for(let i=0;i<6;i++){const p=person(NC[i],i%2?0x3a3a3a:0x4a5a7a);S.add(p.g);npcs.push({p,r:5.5+i*1.9,a:i*1.1,sp:(i%2?1:-1)*(.12+i*.01)})}
  const sw=document.createElement('div');sw.id='sw';sw.innerHTML=COLS.map(c=>`<i data-c="${c}" style="background:${c}"></i>`).join('');box.appendChild(sw);
  sw.onclick=e=>{const c=e.target.dataset.c;if(c){avc=c;localStorage.mm_av=c;me.sh.color.set(c)}};
- let yaw=0,alive=true,tgt=null,vx=0,vz=0,walkT=0,done=false;const sm={x:0,z:0};
+ let look=0;lookBtns(box,v=>look=v);let yaw=0,alive=true,tgt=null,vx=0,vz=0,walkT=0,done=false;const sm={x:0,z:0};
  const ray=new T.Raycaster(),pt=new T.Vector2();let down=null;const el=R.domElement;el.style.touchAction='none';
  el.addEventListener('pointerdown',e=>{const r=el.getBoundingClientRect();down={sx:e.clientX,sy:e.clientY,lx:e.clientX,x:e.clientX,y:e.clientY,mv:0,cam:(e.clientX-r.left)>r.width*.7};el.setPointerCapture(e.pointerId)});
  el.addEventListener('pointermove',e=>{if(!down)return;const d=Math.hypot(e.clientX-down.sx,e.clientY-down.sy);down.mv=Math.max(down.mv,d);
@@ -335,9 +338,9 @@ async function plaza(shops){document.body.classList.add('lob');
  let last=performance.now(),lastR=0;
  function swing(p,sg){p.lL.rotation.x=sg;p.lR.rotation.x=-sg;p.aL.rotation.x=-sg;p.aR.rotation.x=sg}
  function loop(t){if(!alive)return;requestAnimationFrame(loop);if(t-lastR<30)return;const dt=Math.min(.06,(t-last)/1000);last=t;lastR=t;
-  const fx=Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=Math.sin(yaw);
+  yaw+=look*dt*1.8;const fx=Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=Math.sin(yaw);
   let mx=rx*vx+fx*(-vz),mz=rz*vx+fz*(-vz);
-  if(tgt){const dx=tgt.x-av.position.x,dz=tgt.z-av.position.z,d=Math.hypot(dx,dz);if(d<.6&&!done){done=true;location.hash='#/store/'+tgt.id;return}mx=dx/d;mz=dz/d}
+  if(tgt){const dx=tgt.x-av.position.x,dz=tgt.z-av.position.z,d=Math.hypot(dx,dz);if(d<.6&&!done){done=true;location.hash='#/walk/'+tgt.id;return}mx=dx/d;mz=dz/d}
   sm.x+=(mx-sm.x)*Math.min(1,dt*8);sm.z+=(mz-sm.z)*Math.min(1,dt*8);mx=sm.x;mz=sm.z;const moving=Math.hypot(mx,mz)>.05;
   if(moving){av.position.x+=mx*4.2*dt;av.position.z+=mz*4.2*dt;
    let rr=Math.hypot(av.position.x,av.position.z);if(rr>19.2){av.position.x*=19.2/rr;av.position.z*=19.2/rr}
@@ -348,7 +351,7 @@ async function plaza(shops){document.body.classList.add('lob');
   clouds.forEach(c=>{c.position.x+=dt*1.2;if(c.position.x>110)c.position.x=-110});jet.scale.y=1+Math.sin(t/200)*.12;jet.position.y=1.9+Math.sin(t/200)*.15;
   cam.position.set(av.position.x-fx*7,4.2,av.position.z-fz*7);cam.lookAt(av.position.x+fx*3,1.3,av.position.z+fz*3);
   let near=null;for(const id in doors){const d=doors[id];if(Math.hypot(av.position.x-d.x,av.position.z-d.z)<2.6){near=id;break}}
-  const en=$('#entr');if(near){en.style.display='block';const l=$('#entl');l.textContent='ادخل: '+doors[near].name;l.href='#/store/'+near}else en.style.display='none';
+  const en=$('#entr');if(near){en.style.display='block';const l=$('#entl');l.textContent='ادخل: '+doors[near].name;l.href='#/walk/'+near}else en.style.display='none';
   R.render(S,cam)}
  requestAnimationFrame(loop);$('#lbl').style.display='none';
  stop3d=()=>{alive=false;removeEventListener('resize',rs);R.dispose();R.domElement.remove()}}
