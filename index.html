@@ -214,8 +214,8 @@ async function walk(id){leave3d();document.body.classList.add('lob');
  mb(new T.SphereGeometry(.16,12,10),mskin,2.15);
  const gmat=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:1,side:T.DoubleSide});const gar=new T.Mesh(new T.PlaneGeometry(.95,1.15),gmat);gar.position.set(0,1.62,.31);gar.visible=false;man.add(gar);
  const mlab=document.createElement('canvas');
- function dress(p){const apply=t=>{gmat.map=t;gmat.needsUpdate=true;gar.visible=true;
-   try{const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(t.image,0,0,16,16);const d=x.getImageData(5,5,6,6).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;mtorso.color.setRGB(r/n/255,g/n/255,b/n/255)}catch(e){mtorso.color.set(0xe9e2d6)}dirty=true};
+ function dress(p){const apply=t0=>{let t=t0;try{const im=t0.image,w=Math.min(256,im.width),h=Math.min(256,im.height),cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');cx.drawImage(im,0,0,w,h);const id=cx.getImageData(0,0,w,h),d=id.data,r0=d[0],g0=d[1],b0=d[2];for(let i=0;i<d.length;i+=4){if(Math.abs(d[i]-r0)+Math.abs(d[i+1]-g0)+Math.abs(d[i+2]-b0)<60)d[i+3]=0}cx.putImageData(id,0,0);t=new T.CanvasTexture(cv)}catch(e){t=t0}gmat.map=t;gmat.alphaTest=.1;gmat.needsUpdate=true;gar.visible=true;
+   try{const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(t0.image,0,0,16,16);const d=x.getImageData(5,5,6,6).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;mtorso.color.setRGB(r/n/255,g/n/255,b/n/255)}catch(e){mtorso.color.set(0xe9e2d6)}dirty=true};
   if(p.img)loader.load(p.img,apply,undefined,()=>{gar.visible=false;dirty=true});else{gar.visible=false}}
  // avatar
  const COLS=['#e53935','#1565c0','#2e7d32','#f9a825','#6a1b9a'];let avc=localStorage.mm_av||COLS[1];
@@ -234,7 +234,7 @@ async function walk(id){leave3d();document.body.classList.add('lob');
   pm.classList.add('on');
   const upd=()=>{const z=$('#psz'),c=$('#pco');const d=[z?p.sz[+z.value]:'',c?p.co[+c.value]:''].filter(Boolean).join('، ');const a=$('#pwa');if(a)a.href=`https://wa.me/${wa}?text=${encodeURIComponent(`مرحبا، عايز أطلب من ${s.name}: ${p.name}${d?` (${d})`:''} - ${p.pr}`)}`};
   upd();pbx.onchange=upd;
-  $('#ptry').onclick=()=>{dress(p);pm.classList.remove('on');tgt={x:0,z:-1.6,stay:1}}}
+  $('#ptry').onclick=()=>{dress(p);pm.classList.remove('on');tgt={x:-1.8,z:-2.4}}}
  pm.addEventListener('click',e=>{if(e.target.id==='px'||e.target.id==='pm')pm.classList.remove('on')});
  el.addEventListener('pointerdown',e=>{down={sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,mv:0};el.setPointerCapture(e.pointerId)});
  el.addEventListener('pointermove',e=>{if(!down)return;down.x=e.clientX;down.y=e.clientY;const d=Math.hypot(down.x-down.sx,down.y-down.sy);down.mv=Math.max(down.mv,d);if(down.mv>=8){tgt=null;const m=Math.min(1,d/70);vx=(down.x-down.sx)/(d||1)*m;vz=(down.y-down.sy)/(d||1)*m}});
