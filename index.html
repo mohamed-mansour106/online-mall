@@ -58,11 +58,11 @@ async function loadSheet(id){const r=await fetch(`https://docs.google.com/spread
  return j.table.rows.map(r=>{const o={};cols.forEach((c,i)=>{const v=r.c[i];o[c]=v&&v.v!=null?v.v:''});return o})}
 async function store(id){A.innerHTML='جاري التحميل...';
  try{const d=await getDoc(doc(db,'stores',id));if(!d.exists())throw new Error('المتجر غير موجود أو غير مفعل');const s=d.data();
- const rows=(await loadSheet(s.sheetId)).filter(r=>r.name_ar&&Number(r.price)>0&&r.status!=='hidden'&&safeUrl(r.image_url));
+ const rows=(await loadSheet(s.sheetId)).filter(r=>r.name_ar&&Number(r.price)>0&&r.status!=='hidden');
  const wa=String(s.whatsapp||'').replace(/\D/g,'');
  A.innerHTML=`<h2>${esc(s.name)}</h2><p class="mut">${esc(s.desc||'')}</p><div class="grid">${rows.map(r=>{
  const out=r.status==='out';const msg=encodeURIComponent(`مرحبا، عايز أطلب: ${r.name_ar} (${r.price}) من متجر ${s.name}`);
- return `<div class="card"><img loading="lazy" src="${esc(safeUrl(r.image_url))}" alt=""><h3>${esc(r.name_ar)}</h3>
+ return `<div class="card">${safeUrl(r.image_url)?`<img loading="lazy" src="${esc(safeUrl(r.image_url))}" alt="">`:'<div style="aspect-ratio:1;border-radius:10px;background:#eee;display:flex;align-items:center;justify-content:center;font-size:40px">🛍️</div>'}<h3>${esc(r.name_ar)}</h3>
  <div><span class="price">${esc(r.price)}</span>${r.old_price?`<span class="old">${esc(r.old_price)}</span>`:''}</div>
  ${r.sizes?`<div class="mut">المقاسات: ${esc(r.sizes)}</div>`:''}${r.colours?`<div class="mut">الألوان: ${esc(r.colours)}</div>`:''}
  ${out?'<span class="tag r">نفد</span>':r.status==='low'?'<span class="tag p">آخر القطع</span>':''}
