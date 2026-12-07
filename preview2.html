@@ -184,7 +184,7 @@ async function walk(id){leave3d();document.body.classList.add('lob');
  const cam=new T.PerspectiveCamera(W()/H()<1?72:55,W()/H(),.1,60);
  S.add(new T.HemisphereLight(0xffffff,0xb9a98f,1.6));const dl=new T.DirectionalLight(0xffffff,.7);dl.position.set(2,6,4);S.add(dl);
  const mat=c=>new T.MeshLambertMaterial({color:c});
- const per=Math.ceil(Math.min(items.length,36)/2);const depth=Math.max(16,per*2.4+6);
+ const per=Math.ceil(Math.min(items.length,100)/2);const depth=Math.max(16,per*2.4+6);
  const col=new T.Color(s.color||'#0f6b5c');
  const floor=new T.Mesh(new T.PlaneGeometry(10,depth+4),mat(0xe6dccb));floor.rotation.x=-Math.PI/2;floor.position.set(0,0,-depth/2+2);S.add(floor);
  const ceil=new T.Mesh(new T.PlaneGeometry(10,depth+4),mat(0xfffaf0));ceil.rotation.x=Math.PI/2;ceil.position.set(0,4.2,-depth/2+2);S.add(ceil);
@@ -203,13 +203,14 @@ async function walk(id){leave3d();document.body.classList.add('lob');
  {const c=document.createElement('canvas');c.width=1024;c.height=256;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1024,256);x.fillStyle='#'+col.getHexString();x.fillRect(0,0,1024,16);x.fillStyle='#222';x.font='bold 96px Tahoma,Arial';x.textAlign='center';x.direction='rtl';let n=s.name;if(n.length>20)n=n.slice(0,19)+'…';x.fillText(n,512,160);
   const sg=new T.Mesh(new T.PlaneGeometry(6,1.5),new T.MeshBasicMaterial({map:new T.CanvasTexture(c)}));sg.position.set(0,3.2,-depth+.2);S.add(sg);
   const ctr=new T.Mesh(new T.BoxGeometry(3,1,.8),mat(0x7a5c3c));ctr.position.set(0,.5,-depth+1.2);S.add(ctr)}
- const shown=items.slice(0,36);let dirty=true;
+ const shown=items.slice(0,100);let dirty=true;
  shown.forEach((p,i)=>{const side=i%2,row=Math.floor(i/2),z=-(row*2.4+3);{const sf=new T.Mesh(new T.BoxGeometry(.5,.07,1.9),mat(0x8a6a45));sf.position.set(side?4.6:-4.6,.5,z);S.add(sf);const gl=new T.Mesh(new T.BoxGeometry(.3,.05,1.6),new T.MeshBasicMaterial({color:0xfff2cc}));gl.position.set(side?4.6:-4.6,3.1,z);S.add(gl)}frame(p,new T.Vector3(side?4.8:-4.8,2.0,z),side?-Math.PI/2:Math.PI/2)});
  // clothes rack in the middle with hanging garments (flat photos)
  const rail=new T.Mesh(new T.BoxGeometry(.06,.06,Math.min(depth-9,10)),mat(0x777777));rail.position.set(0,2.5,-(depth-9)/2-6);S.add(rail);
  [[-1.6,-6.2],[1.6,-6.2]].forEach(([x,z])=>{const p=new T.Mesh(new T.BoxGeometry(.06,2.5,.06),mat(0x777777));p.position.set(x*0,1.25,z);});
- const rackItems=items.slice(0,8);const rl=Math.min(depth-9,10);
- rackItems.forEach((p,i)=>{const g=new T.Group();g.position.set(0,1.75,-6-i*(rl/Math.max(rackItems.length,1)));
+ const rackItems=items.slice(0,100);const lanes=Math.max(1,Math.ceil(rackItems.length/8)),rl=Math.max(Math.min(depth-9,10),depth-10),perLane=Math.ceil(rackItems.length/lanes);
+ for(let l=1;l<lanes;l++){const r2=new T.Mesh(new T.BoxGeometry(.06,.06,rl),mat(0x777777));r2.position.set((l-(lanes-1)/2)*1.2,2.5,-6-rl/2);S.add(r2)}if(lanes>1)rail.position.x=(0-(lanes-1)/2)*1.2;
+ rackItems.forEach((p,i)=>{const g=new T.Group();const ln=i%lanes,ix=Math.floor(i/lanes);g.position.set((ln-(lanes-1)/2)*1.2,1.75,-6-ix*(rl/Math.max(perLane,1)));
   const hk=new T.Mesh(new T.BoxGeometry(.5,.03,.03),mat(0x777777));hk.position.y=.75;g.add(hk);
   const pm=new T.MeshBasicMaterial({color:0xdddddd,side:T.DoubleSide});const pl=new T.Mesh(new T.PlaneGeometry(.9,1.2),pm);pl.rotation.y=Math.PI/2;pl.userData.p=p;g.add(pl);hit.push(pl);
   if(p.img)loader.load(p.img,t=>{pm.map=t;pm.color.set(0xffffff);pm.needsUpdate=true;dirty=true},undefined,()=>{});S.add(g)});
