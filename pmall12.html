@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MallMe | مولي</title>
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#0f6b5c">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -351,7 +352,7 @@ function shopView(id,s,secs,fk){const wa=String(s.whatsapp||'').replace(/\D/g,''
  const save=()=>{localStorage[ck]=JSON.stringify(cart);localStorage[wk]=JSON.stringify(wish)};
  const opts=a=>a.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('');
  A.innerHTML=`<div class="sh"><div class="shh" style="background:${esc(s.color||'#0f6b5c')}"><div><h2>${esc(s.name)}</h2><p>${esc(s.desc||'')}</p></div><span>${wa?`<a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('مرحبا، عندي سؤال عن متجر '+s.name)}">راسل البائع</a> `:''}<a class="btn sec" style="display:none" href="#/walk/${esc(id)}">ادخل 3D</a> <a class="btn sec" href="#/">المول</a></span></div>
- ${s.private?'<div class="prv">معاينة خاصة للإدارة فقط. المتجر غير ظاهر للجمهور.</div>':''}${id==='demo'?'<div class="prv" style="background:#3a2230">عينة توضيحية: منتجات وأرقام وهمية</div>':''}
+ ${s.private?'<div class="prv">متجر تجريبي - demo | معاينة خاصة للإدارة فقط. المتجر غير ظاهر للجمهور.</div>':''}${id==='demo'?'<div class="prv" style="background:#3a2230">عينة توضيحية: منتجات وأرقام وهمية</div>':''}
  <div class="bar2"><input id="q" type="search" placeholder="ابحث عن منتج..." autocomplete="off"><div class="flt"><select id="so"><option value="0">الترتيب الافتراضي</option><option value="1">الأرخص أولا</option><option value="2">الأغلى أولا</option></select><label><input type="checkbox" id="sl"> تخفيضات فقط</label><button class="btn sec" id="vw" style="margin:0">عرض شماعة</button></div>
  <nav id="tabs">${secs.map(x=>`<button data-t="${x.id}">${esc(x.name)}</button>`).join('')}</nav></div>
  <div id="bnd" class="bnd"></div><div id="cards"></div><button id="fab"></button><div class="ov" id="ov"><div id="dr"></div></div><div class="ov" id="lbx"><div id="lbi"></div></div></div>`;
