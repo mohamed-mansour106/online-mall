@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MallMe | مولي</title>
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="مولي | MallMe: مول عالمي في جيبك. تصفح المحلات واطلب من البائع مباشرة على واتساب.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MallMe | مولي">
+<meta property="og:title" content="MallMe | مولي - مول عالمي في جيبك">
+<meta property="og:description" content="تصفح المحلات واطلب من البائع مباشرة على واتساب.">
+<meta property="og:url" content="https://mohamed-mansour106.github.io/online-mall/">
 <meta name="theme-color" content="#0f6b5c">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -127,8 +133,8 @@ const sheetIdOf=s=>{const m=String(s).match(/\/d\/([\w-]+)/);return m?m[1]:Strin
 onAuthStateChanged(auth,u=>{user=u;ready=true;nav();route()});
 function tabs(){const h=location.hash||'#/';const it=[['#/','🏬','المول'],['#/new','✨','جديد'],['#/sale','🏷️','تخفيضات'],['#/favs','♥','مفضلتي'],[user?'#/my':'#/login','👤',user?'متجري':'حسابي']];
  $('#tb').innerHTML=it.map(x=>`<a href="${x[0]}" class="${(x[0]==='#/'?(h==='#/'||h==='#'||/^#\/(list|store)/.test(h)):h.startsWith(x[0]))?'on':''}"><b>${x[1]}</b>${x[2]}</a>`).join('')}
-function nav(){const ib=dp?'<button id="ins">⬇ ثبّت</button> ':'';$('#nav').innerHTML=ib+(user?`${isAdmin()?'<a href="#/admin">الإدارة</a>':''}<button id="lo">خروج</button>`:`<a href="#/login">دخول</a>`);tabs();
- const bi=$('#ins');if(bi)bi.onclick=async()=>{dp.prompt();await dp.userChoice;dp=null;nav()};
+function nav(){const ib=(dp?'<button id="ins">⬇ ثبّت</button> ':'')+'<button id="shr" aria-label="شارك المول" title="شارك المول">📤</button> ';$('#nav').innerHTML=ib+(user?`${isAdmin()?'<a href="#/admin">الإدارة</a>':''}<button id="lo">خروج</button>`:`<a href="#/login">دخول</a>`);tabs();
+ const sh=$('#shr');if(sh)sh.onclick=async()=>{const u='https://mohamed-mansour106.github.io/online-mall/',t='مولي | MallMe: مول عالمي في جيبك. تصفح المحلات واطلب من البائع مباشرة على واتساب.';try{if(navigator.share){await navigator.share({title:'MallMe | مولي',text:t,url:u})}else{window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener')}}catch(e){}};const bi=$('#ins');if(bi)bi.onclick=async()=>{dp.prompt();await dp.userChoice;dp=null;nav()};
  const b=$('#lo');if(b)b.onclick=()=>signOut(auth).then(()=>location.hash='#/')}
 window.addEventListener('hashchange',()=>{tabs();route()});
 let dp=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;nav()});
