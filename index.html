@@ -484,4 +484,17 @@ async function admin(){if(!isAdmin()){A.innerHTML='<div class="msg err">للإد
  <button class="btn" data-i="${d.id}" data-s="approved">قبول</button> <button class="btn sec" data-i="${d.id}" data-s="rejected">رفض</button> <button class="btn red" data-i="${d.id}" data-s="suspended">إيقاف</button></div>`}).join('')||'<p class="mut">مفيش طلبات.</p>'}`;
  A.querySelectorAll('button[data-i]').forEach(b=>b.onclick=async()=>{await updateDoc(doc(db,'stores',b.dataset.i),{status:b.dataset.s});admin()})}
 </script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b179feeb8ff7841d091ae64/1k9a4hfbm';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
 </body></html>
