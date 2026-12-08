@@ -30,10 +30,10 @@ label{font-size:14px;color:var(--mut)}.box{max-width:460px;margin:0 auto}
 .tag.p{background:#fff3cd;color:#8a6d00}.tag.r{background:#fde7e5;color:var(--warn)}
 body.lob main{max-width:none;padding:0}body.lob footer{display:none}
 #lb{position:relative;height:calc(100vh - 56px);height:calc(100dvh - 56px);overflow:hidden;background:#f3ece0}#cv{display:block;width:100%;height:100%}
-#lbh{position:absolute;top:8px;inset-inline:8px;background:#fffd;border-radius:12px;padding:8px 12px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+#lbh{position:absolute;top:8px;inset-inline:8px;background:#fffd;border-radius:12px;padding:8px 12px;font-size:12.5px;line-height:1.5;display:flex;gap:8px;align-items:center;justify-content:space-between}
 #lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px}
 #pb{position:absolute;inset:10% 6%;background:#fff;border-radius:16px;padding:12px;overflow:auto;text-align:center}#pb img{max-width:100%;max-height:40vh;border-radius:10px}
-#sw{position:absolute;top:64px;inset-inline-start:10px;display:flex;gap:6px}#sw i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px #0005;display:block}
+#sw{position:absolute;top:66px;inset-inline-start:10px;display:flex;gap:6px}#sw i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px #0005;display:block}
 #chips{position:absolute;bottom:8px;inset-inline:8px;display:flex;gap:6px;overflow-x:auto}#chips a{background:#0f6b5c;color:#fff;padding:8px 14px;border-radius:99px;font-size:14px;text-decoration:none;white-space:nowrap}
 .shh{color:#fff;border-radius:14px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}.shh h2{margin:0}.shh p{margin:4px 0 0;font-size:13px;opacity:.9}.shh .btn{margin:0}
 .prv{background:#1565c0;color:#fff;border-radius:10px;text-align:center;font-size:13px;padding:6px;margin:8px 0}
@@ -79,13 +79,38 @@ body.lob #tb{display:none}main{padding-bottom:84px}body.lob main{padding:0}foote
 .sc{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 2px 8px #0000000d}
 .sc .sh1{height:64px;display:flex;align-items:flex-end;padding:0 14px}.sc .av{width:56px;height:56px;border-radius:16px;background:#fff;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;margin-bottom:-24px;box-shadow:0 2px 8px #0003}
 .sc .bd{padding:30px 14px 14px}.sc h3{margin:0 0 3px;font-size:17px}.sc .th{display:flex;gap:6px;margin:10px 0 4px}.sc .th img{width:calc(33.3% - 4px);aspect-ratio:1;object-fit:cover;border-radius:10px;background:#f1eee8}.sc .go{display:block;text-align:center;color:#fff;border-radius:12px;padding:10px;margin-top:10px;font-weight:700}
+#lbi{inset:3% 3%;padding:10px 12px 0;text-align:start}#lbi img.mi{display:block;margin:0 auto;max-width:100%;max-height:34vh;border-radius:12px;object-fit:contain}
+#lbi h3{margin:8px 0 0;font-size:18px}#lbi .fr{color:#777;font-size:13px;direction:ltr;text-align:start}#lbi .prow{display:flex;justify-content:space-between;align-items:center;margin:6px 0}#lbi .prow .pp{font-size:20px}
+.stk{font-size:12px;border-radius:99px;padding:2px 10px;background:#e8f3f0;color:#0f6b5c}.stk.l{background:#fff1d6;color:#8a5a00}.stk.o{background:#eee;color:#555}
+#lbi .det{border-top:1px solid var(--line);margin-top:6px}#lbi .det div{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid #f0ede6;font-size:13px}#lbi .det b{flex:0 0 62px;color:#777;font-weight:600}
+#lbi .pk{display:flex;gap:6px;margin:8px 0}#lbi .pk select{margin:0;padding:8px 4px;font-size:13px}
+#lbi .stick{position:sticky;bottom:0;background:#fff;padding:8px 0 10px;display:flex;gap:6px;border-top:1px solid var(--line);margin-top:6px}#lbi .stick button,#lbi .stick a{flex:1;border:0;border-radius:12px;padding:11px 4px;font-size:13px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit}
+#lbi .s1{background:var(--acc);color:#fff}#lbi .s2{background:#25d366;color:#fff}#lbi .s3{background:#fff;color:var(--acc);border:1px solid var(--acc)!important}
+#lk{position:absolute;bottom:62px;left:0;right:0;display:flex;justify-content:center;gap:14px;direction:ltr;pointer-events:none}#lk button{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;border:0;border-radius:99px;background:#0f6b5ccc;color:#fff;font-size:15px;font-weight:700;padding:12px 18px;min-width:92px;box-shadow:0 2px 8px #0004}#lk button:active{background:#0f6b5c}#lk .rs{background:#fffd;color:#0f6b5c;min-width:48px;padding:12px}
+
+#splash{position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#0f6b5c 0%,#0a4d42 60%,#073a32 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:Tahoma,sans-serif;transition:opacity .45s ease,visibility .45s;direction:rtl}
+#splash.out{opacity:0;visibility:hidden}
+#splash .lg{width:96px;height:96px;border-radius:26px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:spf 2.2s ease-in-out infinite}
+#splash h2{margin:18px 0 2px;font-size:30px;letter-spacing:.5px}
+#splash p{margin:0;font-size:15px;opacity:.85}
+#splash .bar{width:170px;height:5px;border-radius:5px;background:rgba(255,255,255,.2);margin-top:30px;overflow:hidden;direction:ltr}
+#splash .bar i{display:block;height:100%;width:40%;border-radius:5px;background:#fff;animation:spb 1.3s ease-in-out infinite}
+#splash small{position:absolute;bottom:26px;opacity:.6;font-size:12px}
+.ldr{display:flex;flex-direction:column;align-items:center;gap:12px;padding:60px 0;color:#6b6b70;font-size:15px}
+.ldr i{width:34px;height:34px;border-radius:50%;border:4px solid #e4e0d6;border-top-color:#0f6b5c;animation:spr .8s linear infinite}
+@keyframes spf{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes spb{0%{margin-left:-40%}100%{margin-left:100%}}
+@keyframes spr{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
+<div id="splash"><div class="lg">🏬</div><h2>MallMe | مولي</h2><p>مول عالمي في جيبك</p><div class="bar"><i></i></div><small>CopyCode</small></div>
 <header><h1 onclick="location.hash='#/'">🏬 MallMe | مولي</h1><span id="nav"></span></header>
-<main id="app">جاري التحميل...</main>
+<main id="app"></main>
 <nav id="tb"></nav>
 <footer>المرحلة الأولى: المول بيعرض المنتجات والطلب بيروح للبائع على واتساب. بدون دفع أونلاين.</footer>
+<script>(function(){var sp=document.getElementById('splash'),a=document.getElementById('app'),t0=Date.now(),done=0;function hide(){if(done)return;done=1;var w=Math.max(0,900-(Date.now()-t0));setTimeout(function(){sp.classList.add('out');setTimeout(function(){sp.remove()},600)},w)}
+new MutationObserver(function(){if(a.children.length||a.textContent.trim())hide()}).observe(a,{childList:true,subtree:true});setTimeout(hide,9000)})()</script>
 <script type="module">
 import {firebaseConfig,ADMIN_EMAIL} from './firebase-config.js';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -145,7 +170,7 @@ function listView(shops){const QK=[['#/new','✨','جديد','#7e57c2'],['#/sale
   const hit=all.filter(p=>normS(p.name).includes(v)||normS(p.shopName).includes(v));
   $('#gr').innerHTML=hit.length?`<p class="mut">${hit.length} نتيجة</p><div class="grid2">${hit.map(p=>`<a class="pc" style="text-decoration:none;color:inherit;display:block" href="#/store/${esc(p.shopId)}/${encodeURIComponent(p.k)}">${p.img?`<img class="pi${p.credit?' dm':''}" loading="lazy" src="${esc(p.img)}" alt="" style="cursor:pointer">`:'<div class="pi ph">🛍️</div>'}<div class="pn">${esc(p.name)}</div><div class="pp">${p.old?`<s>${p.old}</s> `:''}${p.pr}</div><div class="mut">${esc(p.shopName)}</div></a>`).join('')}</div>`:'<p class="mut" style="text-align:center;padding:24px">لا توجد نتائج</p>'},250)}}
 async function lobby(shops){document.body.classList.add('lob');
- A.innerHTML=`<div id="lb"><div id="lbh">اسحب بإصبعك لتحريك شخصيتك، أو اضغط على المتجر لتمشي إليه وتدخل <button id="mb" class="btn sec" style="margin:0;padding:6px 10px">عرض قائمة</button></div><div id="lbl">جاري تحميل المول...</div><div id="chips"></div></div>`;
+ A.innerHTML=`<div id="lb"><div id="lbh">اسحب لتحريك شخصيتك · اضغط على المتجر لتدخله <button id="mb" class="btn sec" style="margin:0;padding:6px 10px">عرض قائمة</button></div><div id="lbl">جاري تحميل المول...</div><div id="chips"></div></div>`;
  $('#mb').onclick=()=>{localStorage.mm_mode='list';route()};
  $('#chips').innerHTML=shops.map(x=>`<a href="#/store/${x.id}">${esc(x.name)}</a>`).join('');
  let T;try{T=await import('https://unpkg.com/three@0.160.0/build/three.module.js')}catch(e){localStorage.mm_mode='list';return listView(shops)}
@@ -181,9 +206,9 @@ async function lobby(shops){document.body.classList.add('lob');
  [[lL,-.12,.75],[lR,.12,.75]].forEach(([g,x,y])=>{g.position.set(x,y,0);const m=new T.Mesh(new T.BoxGeometry(.16,.75,.18),pants);m.position.y=-.37;g.add(m);av.add(g)});
  [[aL,-.38,1.45],[aR,.38,1.45]].forEach(([g,x,y])=>{g.position.set(x,y,0);const m=new T.Mesh(new T.BoxGeometry(.12,.65,.14),shirt);m.position.y=-.3;g.add(m);av.add(g)});
  S.add(av);
- const sw=document.createElement('div');sw.id='sw';sw.innerHTML=COLS.map(c=>`<i data-c="${c}" style="background:${c}"></i>`).join('');box.appendChild(sw);
+ const sw=document.createElement('div');sw.id='sw';sw.innerHTML=COLS.map(c=>`<i data-c="${c}" style="background:${c}"></i>`).join('');box.appendChild(sw);const lkd=document.createElement('div');lkd.id='lk';lkd.innerHTML='<button id="ll">◀ يسار</button><button id="lc" class="rs">↑</button><button id="lr">يمين ▶</button>';box.appendChild(lkd);let yaw=0,lkv=0,dirty=true;const hold=(id,v)=>{const b=lkd.querySelector(id);b.addEventListener('pointerdown',e=>{lkv=v;dirty=true;b.setPointerCapture(e.pointerId);e.stopPropagation()});['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,()=>{lkv=0}))};hold('#ll',-1);hold('#lr',1);lkd.querySelector('#lc').onclick=()=>{yaw=0;dirty=true};
  sw.onclick=e=>{const c=e.target.dataset.c;if(c){avc=c;localStorage.mm_av=c;shirt.color.set(c);dirty=true}};
- const halfW=1.3,minZ=-(len-6);let dirty=true,alive=true,tgt=null,vx=0,vz=0,walk=0;
+ const halfW=1.3,minZ=-(len-6);let alive=true,tgt=null,vx=0,vz=0,walk=0;
  const ray=new T.Raycaster(),pt=new T.Vector2();let down=null;
  const el=R.domElement;el.style.touchAction='none';
  el.addEventListener('pointerdown',e=>{down={sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,mv:0};el.setPointerCapture(e.pointerId)});
@@ -192,13 +217,14 @@ async function lobby(shops){document.body.classList.add('lob');
  const rs=()=>{R.setSize(W(),H());cam.aspect=W()/H();cam.fov=W()/H()<1?84:55;cam.updateProjectionMatrix();dirty=true};addEventListener('resize',rs);rs();
  const sm={x:0,z:0};let last=performance.now(),frames=0,slow=0,done=false;
  function loop(t){if(!alive)return;requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(lkv){yaw=Math.max(-1.2,Math.min(1.2,yaw+lkv*dt*1.6));dirty=true}
   let mx=vx,mz=vz;
   if(tgt){const dx=tgt.x-av.position.x,dz=tgt.z-av.position.z,d=Math.hypot(dx,dz);if(d<.35&&!done){done=true;location.hash='#/store/'+tgt.id;return}mx=dx/d;mz=dz/d}
   sm.x+=(mx-sm.x)*Math.min(1,dt*8);sm.z+=(mz-sm.z)*Math.min(1,dt*8);mx=sm.x;mz=sm.z;const moving=Math.hypot(mx,mz)>.05;
   if(moving){const sp=3.2;av.position.x=Math.max(-halfW,Math.min(halfW,av.position.x+mx*sp*dt));av.position.z=Math.max(minZ,Math.min(0,av.position.z+mz*sp*dt));const a=Math.atan2(mx,mz);let da=a-av.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));av.rotation.y+=da*Math.min(1,dt*10);walk+=dt*9;av.position.y=Math.abs(Math.sin(walk))*.05;dirty=true}
   const sg=moving?Math.sin(walk)*.7:0;lL.rotation.x=sg;lR.rotation.x=-sg;aL.rotation.x=-sg;aR.rotation.x=sg;
   if(!moving&&Math.abs(lL.rotation.x)>0)dirty=true;
-  if(dirty){cam.position.set(av.position.x*.4,3.2,av.position.z+6);cam.lookAt(av.position.x*.4,1.2,av.position.z-3);R.render(S,cam);dirty=false;frames++;if(dt>.045)slow++;if(frames===150&&slow>90){$('#lbl').style.display='block';$('#lbl').textContent='الجهاز بطيء؟ جرّب عرض القائمة من الزر أعلاه'}}}
+  if(dirty){{const bx=av.position.x*.4,bz=av.position.z,dx=Math.sin(yaw),dz=-Math.cos(yaw);cam.position.set(bx,3.2,bz+6);cam.lookAt(bx+dx*9,1.6,bz+6+dz*9)}R.render(S,cam);dirty=false;frames++;if(dt>.045)slow++;if(frames===150&&slow>90){$('#lbl').style.display='block';$('#lbl').textContent='الجهاز بطيء؟ جرّب عرض القائمة من الزر أعلاه'}}}
  requestAnimationFrame(loop);$('#lbl').style.display='none';
  stop3d=()=>{alive=false;removeEventListener('resize',rs);R.dispose();R.domElement.remove()}}
 function garmentArt(i,name){const c=document.createElement('canvas');c.width=c.height=400;const x=c.getContext('2d');x.fillStyle='#f4efe6';x.fillRect(0,0,400,400);
@@ -300,12 +326,12 @@ async function walk(id){leave3d();document.body.classList.add('lob');
 const slug=s=>String(s||'').trim();
 function normSheet(rows,defMsg){const secs=[],m={};rows.filter(r=>r.name_ar&&Number(r.price)>0&&r.status!=='hidden').forEach((r,i)=>{const sn=slug(r.section)||'المنتجات';if(!m[sn]){m[sn]={id:'s'+secs.length,name:sn,items:[]};secs.push(m[sn])}
  const sp=v=>String(v||'').split(/[,،|\/]/).map(x=>x.trim()).filter(Boolean);
- m[sn].items.push({k:String(r.key||('r'+i)),name:r.name_ar,pr:Number(r.price),old:Number(r.old_price)||null,st:r.status||'in',nw:/^(new|yes|1|نعم|جديد)$/i.test(String(r.status||'')+'')||/^(yes|1|نعم|جديد|new)$/i.test(String(r.new||'')),img:safeUrl(r.image_url),sz:sp(r.sizes),co:sp(r.colours)})});return secs}
+ m[sn].items.push({k:String(r.key||('r'+i)),name:r.name_ar,pr:Number(r.price),old:Number(r.old_price)||null,st:r.status||'in',nw:/^(new|yes|1|نعم|جديد)$/i.test(String(r.status||'')+'')||/^(yes|1|نعم|جديد|new)$/i.test(String(r.new||'')),img:safeUrl(r.image_url),sz:sp(r.sizes),co:sp(r.colours),fr:String(r.name_fr||''),desc:String(r.details||r.description||r.desc||''),mat:String(r.material||'')})});return secs}
 async function malabisData(){await loadJs(MAL+'products.js');for(const id of ['kn','dr','kd','bb','pj'])await loadJs(MAL+'d_'+id+'.js').catch(()=>{});
  const SZ={w:['S','M','L','XL','XXL'],k:['2-4 سنوات','4-6 سنوات','6-8 سنوات','8-10 سنوات','10-12 سنة'],b:['0-3 أشهر','3-6 أشهر','6-12 شهرا']},CO=['أسود','بيج','بُردي','أزرق','أخضر','وردي'];
- return window.CATALOG.map(s=>({id:s.id,name:s.a,items:s.p.filter(p=>p.st!=='hidden').map(p=>({k:p.k,name:p.a,pr:p.pr,old:p.old,st:p.st,img:(window.IMG&&window.IMG[p.k])||'',sz:p.sz||SZ[s.id==='kd'?'k':s.id==='bb'?'b':'w'],co:p.co||CO}))}))}
+ return window.CATALOG.map(s=>({id:s.id,name:s.a,items:s.p.filter(p=>p.st!=='hidden').map(p=>({k:p.k,name:p.a,pr:p.pr,old:p.old,st:p.st,img:(window.IMG&&window.IMG[p.k])||'',sz:p.sz||SZ[s.id==='kd'?'k':s.id==='bb'?'b':'w'],co:p.co||CO,fr:p.f||''}))}))}
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage[k]||'')}catch(e){return d}};
-async function store(id,fk){leave3d();A.innerHTML='جاري التحميل...';
+async function store(id,fk){leave3d();A.innerHTML='<div class="ldr"><i></i><span>جاري التحميل...</span></div>';
  try{let s,secs;const b=BUILTIN.find(x=>x.id===id);
  if(b){if(!visible(b))throw new Error('المتجر غير متاح');s=b;secs=b.source==='malabis'?await malabisData():normSheet(await loadSheet(b.sheetId))}
  else{const d=await getDoc(doc(db,'stores',id));if(!d.exists())throw new Error('المتجر غير موجود أو غير مفعل');s=d.data();secs=normSheet(await loadRows(s,id))}
@@ -365,7 +391,15 @@ function shopView(id,s,secs,fk){const wa=String(s.whatsapp||'').replace(/\D/g,''
   else if(x=g('data-c')){add(pick(x.dataset.c,x.closest('.pc')));x.textContent='✓';setTimeout(()=>x.textContent='للسلة',900)}
   else if(x=g('data-h')){const k=x.dataset.h;wish=wish.includes(k)?wish.filter(z=>z!==k):[...wish,k];save();x.textContent=wish.includes(k)?'♥':'♡'}
   else if(x=g('data-s')){const p=byK(x.dataset.s),u=location.href;if(navigator.share)navigator.share({title:p.name,text:p.name+' - '+s.name,url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>alert('تم نسخ الرابط'))}
-  else if(x=g('data-z')){const p=byK(x.dataset.z);$('#lbi').innerHTML=`<button class="x" id="lx">×</button>${p.img?`<img src="${esc(p.img)}" alt="">`:''}<h3>${esc(p.name)}</h3><div class="pp">${p.pr}</div>${wa?`<a class="btn" style="background:#25d366;display:block;text-align:center;margin:6px 0" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('مرحبا، عندي سؤال عن: '+p.name+' ('+p.pr+') من '+s.name+'\n'+location.origin+location.pathname+'#/store/'+id+'/'+encodeURIComponent(p.k))}">اسأل البائع على واتساب</a>`:''}${p.credit?`<div class="cr">صورة: <a href="${esc(p.credit.page)}" target="_blank" rel="noopener">${esc(p.credit.t)}</a> · ${esc(p.credit.lic)}</div>`:''}`;$('#lbx').classList.add('on');if(TRYON[p.k]&&id==='demo'){const im=$('#lbi img'),h=document.createElement('div');h.style.cssText='margin:8px 0';h.innerHTML='<button class="btn sec" id="tb1" style="margin:3px">صورة المنتج</button><button class="btn" id="tb2" style="margin:3px">على موديل</button><div class="cr" id="tcr" style="display:none">صورة مولّدة بالذكاء الاصطناعي (FASHN VTON 1.5) على موديل عيّنة: <a href="'+MODEL_CREDIT.page+'" target="_blank" rel="noopener">'+MODEL_CREDIT.t+'</a> · '+MODEL_CREDIT.lic+'. الشكل الحقيقي قد يختلف قليلا.</div>';im.after(h);$('#tb2').onclick=()=>{im.src=TRYON[p.k];im.style.maxHeight='460px';$('#tcr').style.display='block'};$('#tb1').onclick=()=>{im.src=p.img;$('#tcr').style.display='none'}}}
+  else if(x=g('data-z')){const p=byK(x.dataset.z),sn=(secs.find(z=>z.id===p.sec)||{}).name||'';const stt=p.st==='out'?['نفد','o']:p.st==='low'?['آخر القطع','l']:['متاح',''];
+   const waQ=wa?`https://wa.me/${wa}?text=${encodeURIComponent('مرحبا، عندي سؤال عن: '+p.name+' ('+p.pr+') من '+s.name+'\n'+location.origin+location.pathname+'#/store/'+id+'/'+encodeURIComponent(p.k))}`:'';
+   $('#lbi').innerHTML=`<button class="x" id="lx">×</button>${p.img?`<img class="mi" src="${esc(p.img)}" alt="">`:''}<div id="tr"></div><h3>${esc(p.name)}</h3>${p.fr?`<div class="fr">${esc(p.fr)}</div>`:''}<div class="prow"><span class="pp">${p.old?`<s>${p.old}</s> `:''}${p.pr}</span><span class="stk ${stt[1]}">${stt[0]}</span></div>${p.credit?`<div class="cr">صورة: <a href="${esc(p.credit.page)}" target="_blank" rel="noopener">${esc(p.credit.t)}</a> · ${esc(p.credit.lic)}</div>`:''}
+   <div class="det">${sn?`<div><b>القسم</b><span>${esc(sn)}</span></div>`:''}${p.mat?`<div><b>الخامة</b><span>${esc(p.mat)}</span></div>`:''}${p.desc?`<div><b>الوصف</b><span>${esc(p.desc)}</span></div>`:''}${p.sz.length?`<div><b>المقاسات</b><span>${p.sz.map(esc).join('، ')}</span></div>`:''}${p.co.length?`<div><b>الألوان</b><span>${p.co.map(esc).join('، ')}</span></div>`:''}</div>
+   <div class="pk">${p.sz.length?`<select class="sz">${opts(p.sz)}</select>`:''}${p.co.length?`<select class="co">${opts(p.co)}</select>`:''}</div>
+   <div class="stick">${p.st==='out'?'<button class="s3" disabled>نفد</button>':`<button class="s1" id="pc1">للسلة</button>${wa?`<button class="s2" id="po1">اطلب بواتساب</button>`:''}`}${waQ?`<a class="s3" target="_blank" rel="noopener" href="${waQ}">اسأل البائع</a>`:''}</div>`;
+   $('#lbx').classList.add('on');const box=$('#lbi'),c1=$('#pc1'),o1=$('#po1');if(c1)c1.onclick=()=>{add(pick(p.k,box));c1.textContent='✓ أضيف';setTimeout(()=>c1.textContent='للسلة',900)};if(o1)o1.onclick=()=>open(waL([line(pick(p.k,box))]),'_blank');
+   if(id==='malabis'&&window.GEM&&GEM[p.k]){const im=$('#lbi img.mi'),h=$('#tr');h.innerHTML='<button class="btn sec" id="tb1" style="margin:6px 3px 0;padding:7px 12px">صورة المنتج</button><button class="btn" id="tb2" style="margin:6px 3px 0;padding:7px 12px">على موديل</button><div class="cr" id="tcr" style="display:none">صورة توضيحية بالذكاء الاصطناعي على موديل غير حقيقي. الشكل الحقيقي قد يختلف قليلا.</div>';$('#tb2').onclick=()=>{im.src=GEM[p.k];$('#tcr').style.display='block'};$('#tb1').onclick=()=>{im.src=p.img;$('#tcr').style.display='none'}}
+   if(TRYON[p.k]&&id==='demo'){const im=$('#lbi img.mi'),h=$('#tr');h.innerHTML='<button class="btn sec" id="tb1" style="margin:6px 3px 0;padding:7px 12px">صورة المنتج</button><button class="btn" id="tb2" style="margin:6px 3px 0;padding:7px 12px">على موديل</button><div class="cr" id="tcr" style="display:none">صورة مولّدة بالذكاء الاصطناعي (FASHN VTON 1.5) على موديل عيّنة: <a href="'+MODEL_CREDIT.page+'" target="_blank" rel="noopener">'+MODEL_CREDIT.t+'</a> · '+MODEL_CREDIT.lic+'. الشكل الحقيقي قد يختلف قليلا.</div>';$('#tb2').onclick=()=>{im.src=TRYON[p.k];$('#tcr').style.display='block'};$('#tb1').onclick=()=>{im.src=p.img;$('#tcr').style.display='none'}}}
   else if(x=g('data-m')){const i=+x.dataset.m;cart[i].n--;if(cart[i].n<1)cart.splice(i,1);save();cnt();drawer()}
   else if(x=g('data-p')){cart[+x.dataset.p].n++;save();cnt();drawer()}
   else if(e.target.id==='fab')drawer();
@@ -436,11 +470,11 @@ async function products(id){if(!user){location.hash='#/login';return}
  A.querySelectorAll('[data-bd]').forEach(b=>b.onclick=()=>saveB(bl.filter(z=>z.id!==b.dataset.bd)));};
  paint()}
 
-async function favs(){A.innerHTML='جاري التحميل...';const ids=[...new Set(Object.keys(localStorage).filter(k=>/^mm_(wish|cart)_/.test(k)).map(k=>k.replace(/^mm_(wish|cart)_/,'')))];const out=[];
+async function favs(){A.innerHTML='<div class="ldr"><i></i><span>جاري التحميل...</span></div>';const ids=[...new Set(Object.keys(localStorage).filter(k=>/^mm_(wish|cart)_/.test(k)).map(k=>k.replace(/^mm_(wish|cart)_/,'')))];const out=[];
  for(const id of ids){const w=lsGet('mm_wish_'+id,[]),c=lsGet('mm_cart_'+id,[]);if(!w.length&&!c.length)continue;try{const {s,secs}=await getShop(id);const its=secs.flatMap(x=>x.items);out.push({id,name:s.name,w:w.map(k=>its.find(p=>p.k===k)).filter(Boolean),cn:c.reduce((a,z)=>a+z.n,0)})}catch(e){}}
  A.innerHTML='<h2>♥ مفضلتي وسلالي</h2><p class="mut">محفوظة على جهازك فقط. لكل متجر سلة وطلب واتساب واحد.</p>'+(out.map(o=>`<div class="card" style="margin:10px 0"><h3 style="margin:0 0 6px">${esc(o.name)}</h3>${o.cn?`<p><a class="btn" href="#/store/${esc(o.id)}">السلة (${o.cn}) وإرسال الطلب</a></p>`:''}${o.w.length?`<div style="display:flex;gap:8px;overflow-x:auto">${o.w.map(p=>`<a href="#/store/${esc(o.id)}/${encodeURIComponent(p.k)}" style="flex:0 0 110px;text-decoration:none;color:inherit;text-align:center">${p.img?`<img src="${esc(p.img)}" style="width:110px;height:130px;object-fit:cover;border-radius:10px" alt="">`:'<div style="width:110px;height:130px;background:#f1eee8;border-radius:10px"></div>'}<div style="font-size:13px">${esc(p.name)}</div><b style="font-size:13px;color:#0f6b5c">${p.pr}</b></a>`).join('')}</div>`:''}</div>`).join('')||'<p class="mut" style="padding:20px;text-align:center">لسه مفيش مفضلة. اضغط ♡ على أي منتج.</p>')+'<a class="btn sec" href="#/">المول</a>'}
 
-async function mallList(kind){A.innerHTML='جاري التحميل...';const shops=await getShops(),items=await allItems(shops);const nm=Object.fromEntries(shops.map(x=>[x.id,x.name]));
+async function mallList(kind){A.innerHTML='<div class="ldr"><i></i><span>جاري التحميل...</span></div>';const shops=await getShops(),items=await allItems(shops);const nm=Object.fromEntries(shops.map(x=>[x.id,x.name]));
  const list=items.filter(p=>p.st!=='out'&&(kind==='sale'?p.old:p.nw));if(kind==='sale')list.sort((a,b)=>(b.old-b.pr)/b.old-(a.old-a.pr)/a.old);
  A.innerHTML=`<h2>${kind==='sale'?'تخفيضات في كل المتاجر':'وصل حديثا'}</h2><div class="grid2">${list.map(p=>`<a class="pc" style="text-decoration:none;color:inherit" href="#/store/${esc(p.shopId)}/${encodeURIComponent(p.k)}">${kind==='sale'?`<span class="tg">-${Math.round(100-p.pr*100/p.old)}%</span>`:'<span class="tg" style="background:#1565c0">جديد</span>'}${p.img?`<img class="pi${p.credit?' dm':''}" loading="lazy" src="${esc(p.img)}" alt="">`:'<div class="pi ph">🛍️</div>'}<div class="pn">${esc(p.name)}</div><div class="mut" style="font-size:12px">${esc(nm[p.shopId]||'')}</div><div class="pp">${p.old?`<s>${p.old}</s> `:''}${p.pr}</div></a>`).join('')}</div>`+(list.length?'':`<p class="mut" style="padding:24px;text-align:center">${kind==='sale'?'لا توجد تخفيضات الآن.':'لا توجد منتجات جديدة الآن. البائع يضع كلمة new في عمود status أو yes في عمود new.'}</p>`)+'<a class="btn sec" href="#/">المول</a>'}
 async function admin(){if(!isAdmin()){A.innerHTML='<div class="msg err">للإدارة فقط</div>';return}
