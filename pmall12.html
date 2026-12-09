@@ -492,4 +492,19 @@ async function admin(){if(!isAdmin()){A.innerHTML='<div class="msg err">للإد
  <button class="btn" data-i="${d.id}" data-s="approved">قبول</button> <button class="btn sec" data-i="${d.id}" data-s="rejected">رفض</button> <button class="btn red" data-i="${d.id}" data-s="suspended">إيقاف</button></div>`}).join('')||'<p class="mut">مفيش طلبات.</p>'}`;
  A.querySelectorAll('button[data-i]').forEach(b=>b.onclick=async()=>{await updateDoc(doc(db,'stores',b.dataset.i),{status:b.dataset.s});admin()})}
 </script>
+<script>(function(){try{
+var st=document.createElement('style');st.textContent='.rvb{margin-top:14px;padding-top:12px;border-top:1px solid #e4e0d6;text-align:right}.rvb h4{margin:0 0 6px;font-size:15px}.rvb .av{color:#e0a100;font-size:18px;letter-spacing:2px}.rvb .it2{border-bottom:1px solid #eee;padding:6px 0;font-size:14px}.rvb .it2 s{text-decoration:none;color:#e0a100}.rvb .stars span{font-size:28px;cursor:pointer;color:#ccc;padding:0 2px}.rvb .stars span.on{color:#e0a100}.rvb textarea{width:100%;border:1px solid #ddd;border-radius:8px;padding:8px;font:inherit;margin:6px 0}.rvb input.nm{width:100%;border:1px solid #ddd;border-radius:8px;padding:8px;font:inherit}.rvb .note{font-size:12px;color:#8a8a8f;margin-top:6px}';document.head.appendChild(st);
+var KEY='mm_rv_demo';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+function save(o){localStorage.setItem(KEY,JSON.stringify(o))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function star(n){return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n)}
+function render(box,pk){var all=load(),L=all[pk]||[],n=L.length,avg=n?L.reduce(function(a,r){return a+r.s},0)/n:0,pick=0;
+box.innerHTML='<h4>التقييمات</h4>'+(n?'<div><span class="av">'+star(Math.round(avg))+'</span> <b>'+avg.toFixed(1)+'</b> <span class="mut">('+n+')</span></div>'+L.slice(-5).reverse().map(function(r){return '<div class="it2"><s>'+star(r.s)+'</s> <b>'+esc(r.n||'زائر')+'</b><div>'+esc(r.t)+'</div></div>'}).join(''):'<div class="mut">مفيش تقييمات لسه. كن أول من يقيّم.</div>')+'<div class="stars" style="margin-top:8px">'+[1,2,3,4,5].map(function(i){return '<span data-v="'+i+'">★</span>'}).join('')+'</div><input class="nm" maxlength="30" placeholder="اسمك (اختياري)"><textarea rows="2" maxlength="300" placeholder="اكتب رأيك في المنتج"></textarea><button class="btn" type="button" id="rvs">أرسل التقييم</button><div class="note">تجريبي: التقييم محفوظ على جهازك فقط، ومش بيظهر لحد تاني.</div>';
+var sp=box.querySelectorAll('.stars span');sp.forEach(function(x){x.onclick=function(){pick=+x.dataset.v;sp.forEach(function(y){y.className=(+y.dataset.v<=pick)?'on':''})}});
+box.querySelector('#rvs').onclick=function(){if(!pick){alert('اختار عدد النجوم الأول');return}var t=box.querySelector('textarea').value.trim().slice(0,300),nm=box.querySelector('.nm').value.trim().slice(0,30);var a=load();(a[pk]=a[pk]||[]).push({s:pick,t:t,n:nm,d:Date.now()});save(a);render(box,pk)}}
+var busy=0;function check(){if(busy)return;var lb=document.getElementById('lbi');if(!lb)return;var h=lb.querySelector('h3');if(!h||lb.querySelector('.rvb'))return;busy=1;try{var m=(location.hash.match(/store\/([^\/?#]+)/)||[])[1]||'x';var box=document.createElement('div');box.className='rvb';render(box,m+'|'+h.textContent.trim());lb.appendChild(box)}catch(e){}busy=0}
+new MutationObserver(check).observe(document.body,{childList:true,subtree:true});
+}catch(e){}})();
+</script>
 </body></html>
