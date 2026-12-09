@@ -151,8 +151,9 @@ const BRANDDATA={"emys": [{"id": "s0", "name": "المنتجات", "items": [{"k
 const visible=b=>true;
 const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.appendChild(s)});
 async function getShops(){let list=BUILTIN.filter(visible).map(b=>({...b}));
- try{const s=await getDocs(query(collection(db,'stores'),where('status','==','approved')));
- s.docs.forEach(d=>{const x=d.data();list.push({id:d.id,name:x.name,desc:x.desc||'',whatsapp:x.whatsapp,sheetId:x.sheetId,mode:x.mode,color:'#'+(((d.id.split('').reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0)%0xcfcfcf)+0x202020).toString(16).padStart(6,'0').slice(0,6)})})}catch(e){}
+ try{const fr=async()=>{const s=await getDocs(query(collection(db,'stores'),where('status','==','approved')));const r=s.docs.map(d=>{const x=d.data();return {id:d.id,x:{name:x.name,desc:x.desc,whatsapp:x.whatsapp,sheetId:x.sheetId,mode:x.mode}}});try{localStorage.mm_shops_c=JSON.stringify(r)}catch(e){}return r};
+ let rows;const cs=localStorage.mm_shops_c;if(cs){rows=JSON.parse(cs);fr().catch(()=>{})}else rows=await fr();
+ rows.forEach(({id:did,x})=>{const d={id:did};list.push({id:d.id,name:x.name,desc:x.desc||'',whatsapp:x.whatsapp,sheetId:x.sheetId,mode:x.mode,color:'#'+(((d.id.split('').reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0)%0xcfcfcf)+0x202020).toString(16).padStart(6,'0').slice(0,6)})})}catch(e){}
  return list}
 let stop3d=null;
 function leave3d(){if(stop3d){stop3d();stop3d=null}document.body.classList.remove('lob')}
@@ -418,10 +419,11 @@ function shopView(id,s,secs,fk){const wa=String(s.whatsapp||'').replace(/\D/g,''
  $('#q').oninput=e=>{q=e.target.value;paint()};$('#so').onchange=e=>{sort=e.target.value;paint()};$('#sl').onchange=e=>{sale=e.target.checked;paint()};$('#vw').onclick=()=>{view=view==='rail'?'grid':'rail';localStorage.mm_view=view;paint()};
  cnt();paint();if(fk){const pp=byK(fk);if(pp){cur=pp.sec;paint();const im=A.querySelector('[data-z="'+CSS.escape(fk)+'"]');if(im)im.click()}}}
 async function loadRows(s,id){if(s.mode==='form'){const r=await getDocs(collection(db,'stores',id,'products'));return r.docs.map(d=>{const x=d.data();return {key:d.id,name_ar:x.name,price:x.price,old_price:x.oldPrice||'',status:x.status||'in',section:x.section||'',image_url:x.img||'',sizes:(x.sizes||[]).join(','),colours:(x.colours||[]).join(',')}})}return loadSheet(s.sheetId)}
-async function loadSheet(id){const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:json&headers=1`);
+async function loadSheet(id){const K='mm_sh_'+id;const go=async()=>{const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:json&headers=1`);
  const t=await r.text();const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
  const cols=j.table.cols.map(c=>(c.label||'').trim());
- return j.table.rows.map(r=>{const o={};cols.forEach((c,i)=>{const v=r.c[i];o[c]=v&&v.v!=null?v.v:''});return o})}
+ const out=j.table.rows.map(r=>{const o={};cols.forEach((c,i)=>{const v=r.c[i];o[c]=v&&v.v!=null?v.v:''});return o});try{localStorage[K]=JSON.stringify(out)}catch(e){}return out};
+ const c=localStorage[K];if(c){go().catch(()=>{});return JSON.parse(c)}return go()}
 function login(){if(user){location.hash='#/my';return}
  A.innerHTML=`<div class="box card"><h2>دخول / تسجيل</h2><div id="m"></div><label>الاسم (للتسجيل الجديد)</label><input id="n"><label>الإيميل</label><input id="e" type="email" dir="ltr"><label>كلمة السر (6 حروف على الأقل)</label><input id="p" type="password" dir="ltr">
  <button class="btn" id="in">دخول</button> <button class="btn sec" id="up">حساب جديد</button><hr><button class="btn sec" id="g">الدخول بجوجل</button></div>`;
