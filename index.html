@@ -113,7 +113,7 @@ html,body{max-width:100%;overflow-x:clip}
 <body>
 <div id="splash"><div class="lg">🏬</div><h2>MallMe | مولي</h2><p>مول عالمي في جيبك</p><div class="bar"><i></i></div><small>CopyCode</small></div>
 <header><h1 onclick="location.hash='#/'">🏬 MallMe | مولي</h1><span id="nav"></span></header>
-<main id="app"></main>
+<main id="app"><div class="ldr"><i></i><span>جاري التحميل...</span></div></main>
 <nav id="tb"></nav>
 <footer>المرحلة الأولى: المول بيعرض المنتجات والطلب بيروح للبائع على واتساب. بدون دفع أونلاين.</footer>
 <script>(function(){var sp=document.getElementById('splash'),a=document.getElementById('app'),t0=Date.now(),done=0;function hide(){if(done)return;done=1;var w=Math.max(0,900-(Date.now()-t0));setTimeout(function(){sp.classList.add('out');setTimeout(function(){sp.remove()},600)},w)}
@@ -141,7 +141,7 @@ let dp=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault()
 window.addEventListener('appinstalled',()=>{dp=null;nav()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 function route(){if(!ready)return;const h=location.hash.slice(1)||'/';const p=h.split('/');
- leave3d();if(h==='/'||p[1]==='list')home();else if(p[1]==='store')store(p[2],p[3]?decodeURIComponent(p[3]):'');else if(p[1]==='walk')walk(p[2]);else if(p[1]==='login')login();else if(p[1]==='my')my();else if(p[1]==='products')products(p[2]);else if(p[1]==='favs')favs();else if(p[1]==='new'||p[1]==='sale')mallList(p[1]);else if(p[1]==='admin')admin();else home()}
+ leave3d();A.innerHTML='<div class="ldr"><i></i><span>جاري التحميل...</span></div>';if(h==='/'||p[1]==='list')home();else if(p[1]==='store')store(p[2],p[3]?decodeURIComponent(p[3]):'');else if(p[1]==='walk')walk(p[2]);else if(p[1]==='login')login();else if(p[1]==='my')my();else if(p[1]==='products')products(p[2]);else if(p[1]==='favs')favs();else if(p[1]==='new'||p[1]==='sale')mallList(p[1]);else if(p[1]==='admin')admin();else home()}
 const MAL='https://mohamed-mansour106.github.io/MNS10.github.io./branchsites/compcloud-services/mb8f3a91c7/';
 const BUILTIN=[
  {id:'demo',bundles:[{id:'look1',name:'لوك كاجوال',keys:['d0','d2'],price:290}],name:'متجر تجريبي (عينة)',desc:'عينة توضيحية، منتجات وأرقام وهمية',whatsapp:'971500000000',sheetId:'1_knCOgIJYnGm_nAIeTHbubQdU5X20eGvAOHlFdw3Wwk',color:'#0f6b5c'},
@@ -149,8 +149,9 @@ const BUILTIN=[
 const visible=b=>!b.private||isAdmin();
 const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.appendChild(s)});
 async function getShops(){let list=BUILTIN.filter(visible).map(b=>({...b}));
- try{const s=await getDocs(query(collection(db,'stores'),where('status','==','approved')));
- s.docs.forEach(d=>{const x=d.data();list.push({id:d.id,name:x.name,desc:x.desc||'',whatsapp:x.whatsapp,sheetId:x.sheetId,mode:x.mode,color:'#'+(((d.id.split('').reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0)%0xcfcfcf)+0x202020).toString(16).padStart(6,'0').slice(0,6)})})}catch(e){}
+ try{const fr=async()=>{const s=await getDocs(query(collection(db,'stores'),where('status','==','approved')));const r=s.docs.map(d=>{const x=d.data();return {id:d.id,x:{name:x.name,desc:x.desc,whatsapp:x.whatsapp,sheetId:x.sheetId,mode:x.mode}}});try{localStorage.mm_shops_c=JSON.stringify(r)}catch(e){}return r};
+ let rows;const cs=localStorage.mm_shops_c;if(cs){rows=JSON.parse(cs);fr().catch(()=>{})}else rows=await fr();
+ rows.forEach(({id:did,x})=>{const d={id:did};list.push({id:d.id,name:x.name,desc:x.desc||'',whatsapp:x.whatsapp,sheetId:x.sheetId,mode:x.mode,color:'#'+(((d.id.split('').reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0)%0xcfcfcf)+0x202020).toString(16).padStart(6,'0').slice(0,6)})})}catch(e){}
  return list}
 let stop3d=null;
 function leave3d(){if(stop3d){stop3d();stop3d=null}document.body.classList.remove('lob')}
@@ -415,10 +416,11 @@ function shopView(id,s,secs,fk){const wa=String(s.whatsapp||'').replace(/\D/g,''
  $('#q').oninput=e=>{q=e.target.value;paint()};$('#so').onchange=e=>{sort=e.target.value;paint()};$('#sl').onchange=e=>{sale=e.target.checked;paint()};$('#vw').onclick=()=>{view=view==='rail'?'grid':'rail';localStorage.mm_view=view;paint()};
  cnt();paint();if(fk){const pp=byK(fk);if(pp){cur=pp.sec;paint();const im=A.querySelector('[data-z="'+CSS.escape(fk)+'"]');if(im)im.click()}}}
 async function loadRows(s,id){if(s.mode==='form'){const r=await getDocs(collection(db,'stores',id,'products'));return r.docs.map(d=>{const x=d.data();return {key:d.id,name_ar:x.name,price:x.price,old_price:x.oldPrice||'',status:x.status||'in',section:x.section||'',image_url:x.img||'',sizes:(x.sizes||[]).join(','),colours:(x.colours||[]).join(',')}})}return loadSheet(s.sheetId)}
-async function loadSheet(id){const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:json&headers=1`);
+async function loadSheet(id){const K='mm_sh_'+id;const go=async()=>{const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:json&headers=1`);
  const t=await r.text();const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
  const cols=j.table.cols.map(c=>(c.label||'').trim());
- return j.table.rows.map(r=>{const o={};cols.forEach((c,i)=>{const v=r.c[i];o[c]=v&&v.v!=null?v.v:''});return o})}
+ const out=j.table.rows.map(r=>{const o={};cols.forEach((c,i)=>{const v=r.c[i];o[c]=v&&v.v!=null?v.v:''});return o});try{localStorage[K]=JSON.stringify(out)}catch(e){}return out};
+ const c=localStorage[K];if(c){go().catch(()=>{});return JSON.parse(c)}return go()}
 function login(){if(user){location.hash='#/my';return}
  A.innerHTML=`<div class="box card"><h2>دخول / تسجيل</h2><div id="m"></div><label>الاسم (للتسجيل الجديد)</label><input id="n"><label>الإيميل</label><input id="e" type="email" dir="ltr"><label>كلمة السر (6 حروف على الأقل)</label><input id="p" type="password" dir="ltr">
  <button class="btn" id="in">دخول</button> <button class="btn sec" id="up">حساب جديد</button><hr><button class="btn sec" id="g">الدخول بجوجل</button></div>`;
