@@ -103,11 +103,12 @@ body.lob #tb{display:none}main{padding-bottom:84px}body.lob main{padding:0}foote
 @keyframes spb{0%{margin-left:-40%}100%{margin-left:100%}}
 @keyframes spr{to{transform:rotate(360deg)}}
 </style>
+<style>.shh{display:block!important;background:linear-gradient(145deg,var(--c),#00000055 140%),var(--c)!important;border-radius:20px!important;padding:18px 16px 14px!important;box-shadow:0 8px 22px #0003}.shi{display:flex;align-items:center;gap:14px}.shl{flex:none;width:58px;height:58px;border-radius:18px;background:#ffffff26;border:1px solid #ffffff55;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;backdrop-filter:blur(4px)}.sht{min-width:0}.shh h2{font-size:22px;line-height:1.25;letter-spacing:.2px}.shh p{font-size:13px!important;line-height:1.5;opacity:.88!important}.sha{display:flex;gap:10px;margin-top:16px}.sha a{flex:1;text-align:center;text-decoration:none;border-radius:14px;padding:12px 8px;font-size:15px;font-weight:600}.shw{background:#25d366;color:#06361a}.shm{background:#ffffff22;color:#fff;border:1px solid #ffffff66}</style>
 </head>
 <body>
 <div id="splash"><div class="lg">🏬</div><h2>MallMe | مولي</h2><p>مول عالمي في جيبك</p><div class="bar"><i></i></div><small>CopyCode</small></div>
 <header><h1 onclick="location.hash='#/'">🏬 MallMe | مولي</h1><span id="nav"></span></header>
-<main id="app"></main>
+<main id="app"><div class="ldr"><i></i><span>جاري التحميل...</span></div></main>
 <nav id="tb"></nav>
 <footer>المرحلة الأولى: المول بيعرض المنتجات والطلب بيروح للبائع على واتساب. بدون دفع أونلاين.</footer>
 <script>(function(){var sp=document.getElementById('splash'),a=document.getElementById('app'),t0=Date.now(),done=0;function hide(){if(done)return;done=1;var w=Math.max(0,900-(Date.now()-t0));setTimeout(function(){sp.classList.add('out');setTimeout(function(){sp.remove()},600)},w)}
@@ -135,7 +136,7 @@ let dp=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault()
 window.addEventListener('appinstalled',()=>{dp=null;nav()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 function route(){if(!ready)return;const h=location.hash.slice(1)||'/';const p=h.split('/');
- leave3d();if(h==='/'||p[1]==='list')home();else if(p[1]==='store')store(p[2],p[3]?decodeURIComponent(p[3]):'');else if(p[1]==='walk')walk(p[2]);else if(p[1]==='login')login();else if(p[1]==='my')my();else if(p[1]==='products')products(p[2]);else if(p[1]==='favs')favs();else if(p[1]==='new'||p[1]==='sale')mallList(p[1]);else if(p[1]==='admin')admin();else home()}
+ leave3d();A.innerHTML='<div class="ldr"><i></i><span>جاري التحميل...</span></div>';if(h==='/'||p[1]==='list')home();else if(p[1]==='store')store(p[2],p[3]?decodeURIComponent(p[3]):'');else if(p[1]==='walk')walk(p[2]);else if(p[1]==='login')login();else if(p[1]==='my')my();else if(p[1]==='products')products(p[2]);else if(p[1]==='favs')favs();else if(p[1]==='new'||p[1]==='sale')mallList(p[1]);else if(p[1]==='admin')admin();else home()}
 const MAL='https://mohamed-mansour106.github.io/MNS10.github.io./branchsites/compcloud-services/mb8f3a91c7/';
 const BUILTIN=[
  {id:'demo',bundles:[{id:'look1',name:'لوك كاجوال',keys:['d0','d2'],price:290}],name:'متجر تجريبي (عينة)',desc:'عينة توضيحية، منتجات وأرقام وهمية',whatsapp:'971500000000',sheetId:'1_knCOgIJYnGm_nAIeTHbubQdU5X20eGvAOHlFdw3Wwk',color:'#0f6b5c'},
@@ -351,7 +352,7 @@ function shopView(id,s,secs,fk){const wa=String(s.whatsapp||'').replace(/\D/g,''
  const norm=t=>String(t||'').toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
  const save=()=>{localStorage[ck]=JSON.stringify(cart);localStorage[wk]=JSON.stringify(wish)};
  const opts=a=>a.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('');
- A.innerHTML=`<div class="sh"><div class="shh" style="background:${esc(s.color||'#0f6b5c')}"><div><h2>${esc(s.name)}</h2><p>${esc(s.desc||'')}</p></div><span>${wa?`<a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('مرحبا، عندي سؤال عن متجر '+s.name)}">راسل البائع</a> `:''}<a class="btn sec" style="display:none" href="#/walk/${esc(id)}">ادخل 3D</a> <a class="btn sec" href="#/">المول</a></span></div>
+ A.innerHTML=`<div class="sh"><div class="shh" style="--c:${esc(s.color||'#0f6b5c')}"><div class="shi"><b class="shl">${esc((s.name.split('|').pop()||s.name).trim().charAt(0).toUpperCase())}</b><div class="sht"><h2>${esc(s.name)}</h2><p>${esc(s.desc||'')}</p></div></div><div class="sha">${wa?`<a class="shw" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('مرحبا، عندي سؤال عن متجر '+s.name)}">💬 راسل البائع</a>`:''}<a class="btn sec" style="display:none" href="#/walk/${esc(id)}">ادخل 3D</a><a class="shm" href="#/">🏬 المول</a></div></div>
  ${s.private?'<div class="prv">متجر تجريبي - demo | معاينة خاصة للإدارة فقط. المتجر غير ظاهر للجمهور.</div>':''}${id==='demo'?'<div class="prv" style="background:#3a2230">عينة توضيحية: منتجات وأرقام وهمية</div>':''}
  <div class="bar2"><input id="q" type="search" placeholder="ابحث عن منتج..." autocomplete="off"><div class="flt"><select id="so"><option value="0">الترتيب الافتراضي</option><option value="1">الأرخص أولا</option><option value="2">الأغلى أولا</option></select><label><input type="checkbox" id="sl"> تخفيضات فقط</label><button class="btn sec" id="vw" style="margin:0">عرض شماعة</button></div>
  <nav id="tabs">${secs.map(x=>`<button data-t="${x.id}">${esc(x.name)}</button>`).join('')}</nav></div>
