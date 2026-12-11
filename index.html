@@ -146,7 +146,7 @@ function route(){if(!ready)return;const h=location.hash.slice(1)||'/';const p=h.
  leave3d();A.innerHTML='<div class="ldr"><i></i><span>جاري التحميل...</span></div>';if(h==='/'||p[1]==='list')home();else if(p[1]==='store')store(p[2],p[3]?decodeURIComponent(p[3]):'');else if(p[1]==='walk')walk(p[2]);else if(p[1]==='login')login();else if(p[1]==='my')my();else if(p[1]==='products')products(p[2]);else if(p[1]==='favs')favs();else if(p[1]==='new'||p[1]==='sale')mallList(p[1]);else if(p[1]==='admin')admin();else home()}
 const MAL='https://mohamed-mansour106.github.io/MNS10.github.io./branchsites/compcloud-services/mb8f3a91c7/';
 const BUILTIN=[
- {id:'demo',bundles:[{id:'look1',name:'لوك كاجوال',keys:['d0','d2'],price:290}],name:'متجر تجريبي (عينة)',desc:'عينة توضيحية، منتجات وأرقام وهمية',whatsapp:'971500000000',sheetId:'1_knCOgIJYnGm_nAIeTHbubQdU5X20eGvAOHlFdw3Wwk',color:'#0f6b5c'},
+ {id:'demo',bundles:[{id:'look1',name:'لوك كاجوال',keys:['d0','d2'],price:290}],name:'متجر تجريبي (عينة)',desc:'عينة توضيحية للتصفح فقط، بدون طلبات',whatsapp:'',sheetId:'1_knCOgIJYnGm_nAIeTHbubQdU5X20eGvAOHlFdw3Wwk',color:'#0f6b5c'},
  {id:'malabis',name:'ملابس | Malabis',desc:'خاص: يظهر للإدارة فقط',whatsapp:'',source:'malabis',private:true,color:'#d81b60'}];
 const visible=b=>!b.private||isAdmin();
 const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.appendChild(s)});
@@ -353,7 +353,7 @@ function shopView(id,s,secs,fk){const wa=String(s.whatsapp||'').replace(/\D/g,''
  const save=()=>{localStorage[ck]=JSON.stringify(cart);localStorage[wk]=JSON.stringify(wish)};
  const opts=a=>a.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('');
  A.innerHTML=`<div class="sh"><div class="shh" style="background:${esc(s.color||'#0f6b5c')}"><div><h2>${esc(s.name)}</h2><p>${esc(s.desc||'')}</p></div><span>${wa?`<a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('مرحبا، عندي سؤال عن متجر '+s.name)}">راسل البائع</a> `:''}<a class="btn sec" style="display:none" href="#/walk/${esc(id)}">ادخل 3D</a> <a class="btn sec" href="#/">المول</a></span></div>
- ${s.private?'<div class="prv">معاينة خاصة للإدارة فقط. المتجر غير ظاهر للجمهور.</div>':''}${id==='demo'?'<div class="prv" style="background:#3a2230">عينة توضيحية: منتجات وأرقام وهمية</div>':''}
+ ${s.private?'<div class="prv">معاينة خاصة للإدارة فقط. المتجر غير ظاهر للجمهور.</div>':''}${id==='demo'?'<div class="prv" style="background:#3a2230">عينة توضيحية: للتصفح فقط، بدون طلبات</div>':''}
  <div class="bar2"><input id="q" type="search" placeholder="ابحث عن منتج..." autocomplete="off"><div class="flt"><select id="so"><option value="0">الترتيب الافتراضي</option><option value="1">الأرخص أولا</option><option value="2">الأغلى أولا</option></select><label><input type="checkbox" id="sl"> تخفيضات فقط</label><button class="btn sec" id="vw" style="margin:0">عرض شماعة</button></div>
  <nav id="tabs">${secs.map(x=>`<button data-t="${x.id}">${esc(x.name)}</button>`).join('')}</nav></div>
  <div id="bnd" class="bnd"></div><div id="cards"></div><button id="fab"></button><div class="ov" id="ov"><div id="dr"></div></div><div class="ov" id="lbx"><div id="lbi"></div></div></div>`;
